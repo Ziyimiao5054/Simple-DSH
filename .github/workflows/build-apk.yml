@@ -93,44 +93,53 @@ jobs:
           path: SimpleDSH/runtime/out/arm64-v8a
           key: runtime-arm64-v8a-1
 
-      # 固定签名，才能覆盖安装上一次的测试包；没配 secret 时退回 debug 签名。
+      # release 必须用固定签名：debug key 每次构建都不同，覆盖安装会失败。
       - name: 写入签名配置
         env:
           KS_B64: ${{ secrets.TEST_KEYSTORE_B64 }}
         run: |
-          if [ -n "$KS_B64" ]; then
-            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/test.jks"
-            printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
-              "$RUNNER_TEMP/test.jks" \
-              "${{ secrets.TEST_STORE_PASSWORD }}" \
-              "${{ secrets.TEST_KEY_ALIAS }}" \
-              "${{ secrets.TEST_KEY_PASSWORD }}" \
-              > app/android/key.properties
+          if [ -z "$KS_B64" ]; then
+            echo "::error::缺少 TEST_KEYSTORE_B64：release 需要固定签名，否则与已安装的正式版签名不一致"
+            exit 1
           fi
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+            "$RUNNER_TEMP/release.jks" \
+            "${{ secrets.TEST_STORE_PASSWORD }}" \
+            "${{ secrets.TEST_KEY_ALIAS }}" \
+            "${{ secrets.TEST_KEY_PASSWORD }}" \
+            > app/android/key.properties
 
-      # --side：包名 ...dsh_app.test、名字 "DSH Go 测试"，与正式版并存，不覆盖现有 App。
+      # release：包名 com.anemoventi26.simpledsh，与上一代正式版同包名同签名，可直接覆盖安装。
       # --no-companion：不带需要单独授权的 companion 包，仓库里本来也没有。
       # 失败时把最后 30 行输出写成注解，没有 token 也能在运行页和 API 里看到原因。
-      - name: 打测试 APK
+      - name: 打包 release APK
         run: |
           set -o pipefail
-          if tooling/build-apk.sh -f "${{ inputs.flavor || 'arm64' }}" --side --no-companion 2>&1 | tee /tmp/build.log; then
+          if tooling/build-apk.sh -f "${{ inputs.flavor || 'arm64' }}" --no-companion 2>&1 | tee /tmp/build.log; then
             exit 0
           fi
           msg=$(tail -n 30 /tmp/build.log | sed ':a;N;$!ba;s/\n/%0A/g')
           echo "::error::build-apk failed:%0A$msg"
           exit 1
 
-      # 打印证书指纹，和本机 keystore 对照，确认用的就是你的签名。
-      - name: 校验签名
+      # 和上一代 release（v1.0.0-beta1）比对：包名与证书指纹都必须一致，否则装不上去。
+      - name: 校验包名与签名
         run: |
           apk=$(ls app/build/app/outputs/flutter-apk/*.apk | head -1)
           echo "APK: $apk ($(du -h "$apk" | cut -f1))"
           bt=$(ls -d "${ANDROID_HOME:-$ANDROID_SDK_ROOT}"/build-tools/* | sort -V | tail -1)
-          "$bt/apksigner" verify --print-certs "$apk" | sed -n '1,5p'
+          pkg=$("$bt/aapt2" dump badging "$apk" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")
+          echo "package: $pkg"
+          [ "$pkg" = "com.anemoventi26.simpledsh" ] || { echo "::error::包名不匹配：$pkg"; exit 1; }
+          "$bt/apksigner" verify --print-certs "$apk" | sed -n '1,4p'
+          fp=$("$bt/apksigner" verify --print-certs "$apk" | sed -n 's/.*SHA-256 digest: //p' | head -1 | tr -d ':' | tr 'A-Z' 'a-z')
+          want="ab40c0804a03be20b40a2150a316a888dd583df4a89602bc9d6d890ab78633fc"
+          echo "cert: $fp"
+          [ "$fp" = "$want" ] || { echo "::error::签名指纹不匹配：$fp"; exit 1; }
 
       - uses: actions/upload-artifact@v4
         with:
-          name: dsh-test-apk
+          name: dsh-release-apk
           path: SimpleDSH/app/build/app/outputs/flutter-apk/*.apk
           if-no-files-found: error
