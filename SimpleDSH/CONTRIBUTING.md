@@ -2,15 +2,11 @@
 
 [English](CONTRIBUTING.en.md) · [项目首页](README.md)
 
-## 暂不接受外部 Pull Request
+## 提交 Issue 与 Pull Request
 
-本仓库目前**不接受任何外部 Pull Request**（代码、文档、配置、模板都不接收）。
+使用中遇到问题，请[开 Issue](https://github.com/Ziyimiao5054/Simple-DSH/issues/new)，写清使用场景和期望的行为。愿意动手改的，直接提 Pull Request。
 
-- 外部 PR 会被入口检查自动关闭，见 `.github/workflows/pr-gate.yml`。
-- 想提功能建议、改进想法或反馈问题：请[开 Issue](https://github.com/ccch1mneyyy/dsh-Go/issues/new/choose)，写清使用场景和期望的行为。
-- 维护者自己（及其代理）的内部 PR 不受影响。
-
-这是暂时限制，恢复接收外部 PR 时会更新本页。
+**规范**：为了保持本项目的开发初衷，issue 里请不要提加入娱乐性功能的要求，也不要用 PR 添加这类功能。
 
 ## 欢迎参与
 
