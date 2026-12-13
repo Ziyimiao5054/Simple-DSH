@@ -32,15 +32,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # 版本对齐 SimpleDSH/tooling/setup-toolchain.sh：Temurin 17 + Flutter 3.50.3
-      # （3.50.3 带 Dart 3.14.3，与 pubspec.lock 的 dart >=3.14.0 一致；3.47.7 缺 ScrollCacheExtent）
+      # 版本和本地同源：Flutter/JDK 来自 SimpleDSH/tooling/toolchain.env，NDK 来自
+      # SimpleDSH/runtime/tawcroot/source.json。改版本只改这两个文件，两边一起走。
+      - name: 读取版本
+        id: tv
+        run: |
+          . tooling/toolchain.env
+          ndk=$(python3 -c 'import json;print(json.load(open("runtime/tawcroot/source.json"))["ndkVersion"])')
+          echo "flutter=$FLUTTER_VERSION" >> "$GITHUB_OUTPUT"
+          echo "java=$JAVA_MAJOR" >> "$GITHUB_OUTPUT"
+          echo "ndk=$ndk" >> "$GITHUB_OUTPUT"
+          echo "flutter=$FLUTTER_VERSION java=$JAVA_MAJOR ndk=$ndk"
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "${{ steps.tv.outputs.java }}"
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.50.3"
+          flutter-version: "${{ steps.tv.outputs.flutter }}"
           channel: stable
           cache: true
 
@@ -51,9 +61,10 @@ jobs:
       - name: 安装 pinned NDK
         run: |
           sdk="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
-          "${sdk}/cmdline-tools/latest/bin/sdkmanager" --install "ndk;28.2.13676358" > /dev/null
-          echo "ANDROID_NDK_HOME=${sdk}/ndk/28.2.13676358" >> "$GITHUB_ENV"
-          sed -n 's/.*Pkg.Revision *= *//p' "${sdk}/ndk/28.2.13676358/source.properties"
+          ndk="${{ steps.tv.outputs.ndk }}"
+          "${sdk}/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk" > /dev/null
+          echo "ANDROID_NDK_HOME=${sdk}/ndk/${ndk}" >> "$GITHUB_ENV"
+          sed -n 's/.*Pkg.Revision *= *//p' "${sdk}/ndk/${ndk}/source.properties"
 
       - name: Flutter 依赖
         working-directory: SimpleDSH/app
@@ -123,20 +134,13 @@ jobs:
           echo "::error::build-apk failed:%0A$msg"
           exit 1
 
-      # 和上一代 release（v1.0.0-beta1）比对：包名与证书指纹都必须一致，否则装不上去。
+      # 和上一代 release 比对：包名与证书指纹必须一致，规则写在 tooling/verify-apk.sh 里，
+      # 本地也跑同一个脚本，避免两边对“合格产物”的判断不同。
       - name: 校验包名与签名
         run: |
           apk=$(ls app/build/app/outputs/flutter-apk/*.apk | head -1)
-          echo "APK: $apk ($(du -h "$apk" | cut -f1))"
-          bt=$(ls -d "${ANDROID_HOME:-$ANDROID_SDK_ROOT}"/build-tools/* | sort -V | tail -1)
-          pkg=$("$bt/aapt2" dump badging "$apk" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")
-          echo "package: $pkg"
-          [ "$pkg" = "com.anemoventi26.simpledsh" ] || { echo "::error::包名不匹配：$pkg"; exit 1; }
-          "$bt/apksigner" verify --print-certs "$apk" | sed -n '1,4p'
-          fp=$("$bt/apksigner" verify --print-certs "$apk" | sed -n 's/.*SHA-256 digest: //p' | head -1 | tr -d ':' | tr 'A-Z' 'a-z')
-          want="ab40c0804a03be20b40a2150a316a888dd583df4a89602bc9d6d890ab78633fc"
-          echo "cert: $fp"
-          [ "$fp" = "$want" ] || { echo "::error::签名指纹不匹配：$fp"; exit 1; }
+          export ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          tooling/verify-apk.sh "$apk"
 
       - uses: actions/upload-artifact@v4
         with:

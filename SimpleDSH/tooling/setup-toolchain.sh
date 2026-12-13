@@ -6,12 +6,17 @@ set -euo pipefail
 
 DEV_ROOT="${DEV_ROOT:-$HOME/dev}"
 [[ $DEV_ROOT == /* ]] || DEV_ROOT="$PWD/$DEV_ROOT"
-FLUTTER_VERSION="${FLUTTER_VERSION:-3.50.3}"
-FLUTTER_SHA256="${FLUTTER_SHA256:-2e33e549e2dc61593bad95296ca55da2bae072c2d84e9c010d80a982037364ce}"
-CMDLINE_TOOLS_BUILD="${CMDLINE_TOOLS_BUILD:-13114758}"
+# 版本只在 tooling/toolchain.env 里定义：CI 读同一份，避免两边漂移。
+. "$(dirname "${BASH_SOURCE[0]}")/toolchain.env"
+
+# NDK 以 runtime/tawcroot/source.json 为准：runtime/tawcroot/build.py 会逐字校验这个版本，
+# 装错就编不出 libtawcroot.so（CI 曾经就在这里失败）。
+TOOLING_DIR=$(CDPATH= cd -- "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+NDK_VERSION=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["ndkVersion"])' \
+  "$TOOLING_DIR/../runtime/tawcroot/source.json")
 SYSTEM_IMAGE="${SYSTEM_IMAGE:-system-images;android-35;google_apis;x86_64}"
 
-JDK_DIR="$DEV_ROOT/jdk-17"
+JDK_DIR="$DEV_ROOT/jdk-${JAVA_MAJOR}"
 FLUTTER_DIR="$DEV_ROOT/flutter"
 SDK_DIR="$DEV_ROOT/android-sdk"
 DL="$DEV_ROOT/.downloads"
@@ -32,9 +37,9 @@ download_cached() (
 
 install_jdk() {
   if [ -x "$JDK_DIR/bin/java" ] && [ ! -f "$JDK_DIR/.dsh-toolchain-incomplete" ]; then log "JDK present"; return; fi
-  local base="https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/linux/"
+  local base="https://mirrors.tuna.tsinghua.edu.cn/Adoptium/${JAVA_MAJOR}/jdk/x64/linux/"
   local name
-  name=$(curl -fsSL "$base" | grep -oE 'OpenJDK17U-jdk_x64_linux_hotspot_[0-9._]+\.tar\.gz' | sort -uV | tail -1)
+  name=$(curl -fsSL "$base" | grep -oE "OpenJDK${JAVA_MAJOR}U-jdk_x64_linux_hotspot_[0-9._]+\\.tar\\.gz" | sort -uV | tail -1)
   [ -n "$name" ] || { log "could not find JDK tarball"; return 1; }
   log "JDK: $name"
   curl -fL --retry 3 -o "$DL/$name" "$base$name"
@@ -46,7 +51,16 @@ install_jdk() {
 }
 
 install_flutter() {
-  if [ -x "$FLUTTER_DIR/bin/flutter" ] && [ ! -f "$FLUTTER_DIR/.dsh-toolchain-incomplete" ]; then log "Flutter present"; return; fi
+  local stamp="$FLUTTER_DIR/.dsh-flutter-version"
+  # 只看“目录存在”会让改过 FLUTTER_VERSION 的机器一直用旧 SDK，所以按版本戳判断。
+  if [ -x "$FLUTTER_DIR/bin/flutter" ] && [ ! -f "$FLUTTER_DIR/.dsh-toolchain-incomplete" ] \
+     && [ "$(cat "$stamp" 2>/dev/null)" = "$FLUTTER_VERSION" ]; then
+    log "Flutter $FLUTTER_VERSION present"; return
+  fi
+  if [ -e "$FLUTTER_DIR" ]; then
+    log "replacing Flutter $(cat "$stamp" 2>/dev/null || echo unknown) -> $FLUTTER_VERSION"
+    rm -rf "$FLUTTER_DIR"
+  fi
   local name="flutter_linux_${FLUTTER_VERSION}-stable.tar.xz"
   local url="https://storage.flutter-io.cn/flutter_infra_release/releases/stable/linux/$name"
   log "Flutter: $name"
@@ -55,6 +69,7 @@ install_flutter() {
   mkdir -p "$FLUTTER_DIR"
   touch "$FLUTTER_DIR/.dsh-toolchain-incomplete"
   tar -xJf "$DL/$name" -C "$DEV_ROOT"
+  printf '%s\n' "$FLUTTER_VERSION" > "$FLUTTER_DIR/.dsh-flutter-version"
   rm -f "$FLUTTER_DIR/.dsh-toolchain-incomplete"
 }
 
@@ -79,13 +94,12 @@ done
 ((install_status == 0)) || exit "$install_status"
 
 export JAVA_HOME="$JDK_DIR"
-export ANDROID_HOME="$SDK_DIR" ANDROID_SDK_ROOT="$SDK_DIR"
+export ANDROID_HOME="$SDK_DIR" ANDROID_SDK_ROOT="$SDK_DIR" ANDROID_NDK_HOME="$SDK_DIR/ndk/$NDK_VERSION"
 export PATH="$JDK_DIR/bin:$FLUTTER_DIR/bin:$SDK_DIR/cmdline-tools/latest/bin:$SDK_DIR/platform-tools:$SDK_DIR/emulator:$PATH"
 export PUB_HOSTED_URL="https://pub.flutter-io.cn" FLUTTER_STORAGE_BASE_URL="https://storage.flutter-io.cn"
 
-# Versions Flutter's Gradle plugin defaults to (compileSdk / NDK).
+# compileSdk 跟随 Flutter。
 GRADLE_EXT=$(find "$FLUTTER_DIR/packages/flutter_tools/gradle/src/main" -name 'FlutterExtension.*' -print -quit)
-NDK_VERSION=$(grep -oE 'ndkVersion[^"]*"[0-9.]+"' "$GRADLE_EXT" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
 COMPILE_SDK=$(grep -oE 'compileSdkVersion[^0-9]*[0-9]+' "$GRADLE_EXT" | grep -oE '[0-9]+$' | head -1)
 log "Flutter defaults: compileSdk=$COMPILE_SDK ndk=$NDK_VERSION"
 
@@ -105,6 +119,7 @@ cat > "$(dirname "$0")/env.sh" <<EOF
 export JAVA_HOME="$JDK_DIR"
 export ANDROID_HOME="$SDK_DIR"
 export ANDROID_SDK_ROOT="$SDK_DIR"
+export ANDROID_NDK_HOME="$SDK_DIR/ndk/$NDK_VERSION"
 export PUB_HOSTED_URL="https://pub.flutter-io.cn"
 export FLUTTER_STORAGE_BASE_URL="https://storage.flutter-io.cn"
 export PATH="$JDK_DIR/bin:$FLUTTER_DIR/bin:$SDK_DIR/cmdline-tools/latest/bin:$SDK_DIR/platform-tools:$SDK_DIR/emulator:\$PATH"
