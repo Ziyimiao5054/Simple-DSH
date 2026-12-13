@@ -17,6 +17,7 @@ import 'package:prism_ui/prism_ui.dart' show LiquidGlass, LiquidGlassStyle;
 import '../../themes/surfaces.dart' show GlassMode, GlassStyle, GlassTier;
 import '../theme/glass.dart' show GlassSurface;
 import '../common/pressable.dart';
+import '../../feel/feel.dart';
 
 /// 形状。
 enum GlassButtonShape { circle, stadium, rounded }
@@ -135,7 +136,13 @@ class GlassButton extends StatelessWidget {
         label: semanticLabel ?? tooltip,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onTap: onTap,
+          // Pressable 点击时有一声轻震（Feel.tick），换成 ElasticPress 后要自己补回来。
+          onTap: onTap == null
+              ? null
+              : () {
+                  Feel.tick();
+                  onTap!();
+                },
           onLongPress: onLongPress,
           child: surface,
         ),
