@@ -131,6 +131,9 @@ class GlassButton extends StatelessWidget {
     // 交给内层的 GestureDetector，语义标签也挂在这里。
     Widget button = ElasticPress(
       enabled: onTap != null || onLongPress != null,
+      // 按住拖动时 LiquidGlass 的 shader 要逐帧重绘，拖动一长就掉帧：
+      // 这里关掉拉扯（maxPull: 0），只留按下鼓起的静态形变。
+      maxPull: 0,
       child: Semantics(
         button: onTap != null,
         label: semanticLabel ?? tooltip,
