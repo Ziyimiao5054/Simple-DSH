@@ -38,3 +38,4 @@ HANDOVER.md
 *.rej
 *.bak
 FlClash-main/
+build-armv8a.sh

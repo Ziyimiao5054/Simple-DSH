@@ -9,6 +9,18 @@
 
 ## 一、复制或改写进源码的代码
 
+### prism_ui（GPL-3.0，随源码内嵌）
+
+| 项 | 内容 |
+|---|---|
+| 项目 | prism_ui，FlClash 的界面组件库（https://github.com/chen08209/FlClash `plugins/prism_ui`） |
+| 版权人 | FlClash 作者（chen08209） |
+| 许可 | GNU General Public License v3.0（全文见 `packages/prism_ui/LICENSE`） |
+| 用途 | 液态玻璃（`LiquidGlass` / `LiquidGlassHost`）、弹性按压（`ElasticPress`）、玻璃菜单（`PopupAnchor` / `PopupMenu`）与开关、主题桥接 |
+| 位置 | `packages/prism_ui/`（源码内嵌，非外部依赖；`app/pubspec.yaml` 以相对路径引用） |
+
+本项目以 AGPL-3.0 分发，GPLv3 与 AGPLv3 可组合（GPLv3 §13）；内嵌部分的版权与许可声明保留在 `packages/prism_ui/LICENSE` 与 `packages/prism_ui/NOTICE`。
+
 ### Phase（MIT，作者授权）
 
 | 项 | 内容 |

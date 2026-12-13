@@ -35,7 +35,7 @@ dependencies:
   # FlClash 的控件库（GPL-3.0，本项目 AGPL-3.0 兼容）：
   # 只借它的按压表面与弹性拉伸，见 ui/settings/press_lab_page.dart。
   prism_ui:
-    path: ../../FlClash-main/plugins/prism_ui
+    path: ../packages/prism_ui
   flutter:
     sdk: flutter
   flutter_localizations:
