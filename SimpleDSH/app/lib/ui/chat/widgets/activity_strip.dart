@@ -15,6 +15,7 @@ import '../../../state/chat_state.dart';
 import '../../../state/run_pulse.dart';
 import '../../common/fluid_bits.dart';
 import '../../common/text_shimmer.dart';
+import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../activity_copy.dart';
 import '../run_info.dart';
@@ -34,10 +35,21 @@ import '../../common/glass_button.dart';
 /// 只订阅 [runActivityOf] 的结果(值相等不重建)和 [RunPulse](换档、压缩
 /// 开始结束时才通知);走秒和文案轮换只重建文字那一段。
 class ActivityStripSlot extends ConsumerStatefulWidget {
-  const ActivityStripSlot({super.key, required this.sessionId, this.onTap, this.todoProgress = true});
+  const ActivityStripSlot({
+    super.key,
+    required this.sessionId,
+    this.onTap,
+    this.todoProgress = true,
+    this.autoApprove = false,
+    this.onDisableAutoApprove,
+  });
 
   final String sessionId;
   final VoidCallback? onTap;
+
+  /// 自动允许中：胶囊里显示可点的提示，代替原来那句趣味文案。
+  final bool autoApprove;
+  final VoidCallback? onDisableAutoApprove;
 
   /// See [ActivityStrip.todoProgress].
   final bool todoProgress;
@@ -130,6 +142,8 @@ class _ActivityStripSlotState extends ConsumerState<ActivityStripSlot> with Sing
               todoProgress: widget.todoProgress,
               whale: true,
               operatingSystem: operatingSystem,
+              autoApprove: widget.autoApprove,
+              onDisableAutoApprove: widget.onDisableAutoApprove,
             ),
           ),
         );
@@ -149,9 +163,15 @@ class ActivityStrip extends StatefulWidget {
     this.todoProgress = true,
     this.whale = true,
     this.operatingSystem,
+    this.autoApprove = false,
+    this.onDisableAutoApprove,
   });
 
   final RunActivity activity;
+
+  /// 自动允许中:标题旁展开一枚可关闭的提示(原来那里放趣味文案)。
+  final bool autoApprove;
+  final VoidCallback? onDisableAutoApprove;
 
   /// 鲸尾档位:0 等你,1–4 见 [SpeedGauge](见 [WhaleTail])。
   final int speedLevel;
@@ -258,6 +278,8 @@ class _ActivityStripState extends State<ActivityStrip> {
                         elapsed: elapsed,
                         stats: _statsTimer == null ? null : _stats(a, widget.tokensPerSecond?.call() ?? 0),
                         operatingSystem: widget.operatingSystem,
+                        autoApprove: widget.autoApprove,
+                        onDisableAutoApprove: widget.onDisableAutoApprove,
                       ),
                     ),
                   ),
@@ -290,12 +312,21 @@ class _ActivityStripState extends State<ActivityStrip> {
 
 /// 标题 + 第二段(工具目标 / 自述 / 文案 / 统计)+ 本轮用时。
 class _Line extends StatelessWidget {
-  const _Line({required this.activity, required this.elapsed, this.stats, this.operatingSystem});
+  const _Line({
+    required this.activity,
+    required this.elapsed,
+    this.stats,
+    this.operatingSystem,
+    this.autoApprove = false,
+    this.onDisableAutoApprove,
+  });
 
   final RunActivity activity;
   final Duration? elapsed;
   final String? stats;
   final String? operatingSystem;
+  final bool autoApprove;
+  final VoidCallback? onDisableAutoApprove;
 
   // Leave the transition unkeyed so AnimatedSwitcher assigns each fade its own key.
   // The same activity can return while an older copy is still fading out.
@@ -308,36 +339,6 @@ class _Line extends StatelessWidget {
     final dsh = DshColors.of(context);
     final a = activity;
 
-    // Three tiers: what (title, onSurface 600) › on what (detail, secondary)
-    // › colour (narration secondary, fun copy and the clock tertiary).
-    final flavor = stats != null ? null : activityFlavor(a, runClock(), operatingSystem: operatingSystem);
-    final secondary = colors.onSurfaceVariant;
-    final body = theme.textTheme.bodySmall?.copyWith(height: 1.3);
-    final spans = <TextSpan>[
-      if (stats != null)
-        TextSpan(
-          text: stats,
-          style: body?.copyWith(color: secondary),
-        )
-      else ...[
-        if (a.detail.isNotEmpty)
-          TextSpan(
-            text: a.detail,
-            style: a.detailIsCode
-                ? AppType.mono(size: 12, color: secondary, height: 1.3)
-                : body?.copyWith(color: secondary),
-          ),
-        if (flavor != null)
-          TextSpan(
-            text: a.detail.isNotEmpty ? ' · ${flavor.text}' : flavor.text,
-            style: body?.copyWith(
-              color: flavor.source == FlavorSource.narration && a.detail.isEmpty ? secondary : dsh.textTertiary,
-            ),
-          ),
-      ],
-    ];
-    final second = spans.map((s) => s.text).join();
-
     final titleStyle = theme.textTheme.labelMedium?.copyWith(
       color: a.waiting ? dsh.warning : colors.onSurface,
       height: 1.3,
@@ -346,37 +347,74 @@ class _Line extends StatelessWidget {
       theme.textTheme.labelSmall!.copyWith(fontSize: 12, color: a.waiting ? dsh.warning : dsh.textTertiary),
     );
 
+    // 只留「状态 + 用时」：工具目标、叙事自述、彩蛋文案全部去掉。
+    // 空出来的宽度交给自动允许提示；长按看统计时那一行仍占这里。
     return Row(
       children: [
-        Expanded(
-          child: AnimatedSwitcher(
-            duration: AppMotion.of(context, AppMotion.quick),
-            transitionBuilder: !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS
-                ? _fade
-                : AnimatedSwitcher.defaultTransitionBuilder,
-            layoutBuilder: (current, previous) =>
-                Stack(alignment: Alignment.centerLeft, children: [...previous, ?current]),
+        TextShimmer(a.title, style: titleStyle, active: !a.waiting),
+        if (autoApprove) ...[
+          const SizedBox(width: 8),
+          Expanded(child: _AutoApproveBadge(onDisable: onDisableAutoApprove)),
+        ] else if (stats != null) ...[
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              stats!,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant, height: 1.3),
+            ),
+          ),
+        ] else
+          const Spacer(),
+        if (elapsed != null) ...[const SizedBox(width: 8), Text(formatClock(elapsed!), style: clockStyle)],
+      ],
+    );
+  }
+}
+
+/// 自动允许中的展开提示：警示色底 + 玻璃描边，点一下关闭。
+class _AutoApproveBadge extends StatelessWidget {
+  const _AutoApproveBadge({required this.onDisable});
+
+  final VoidCallback? onDisable;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final dsh = DshColors.of(context);
+    final fg = dsh.onWarningContainer;
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Material(
+        color: Color.alphaBlend(dsh.warningContainer.withValues(alpha: 0.94), theme.colorScheme.surface),
+        shape: StadiumBorder(side: BorderSide(color: theme.colorScheme.outlineVariant, width: 1)),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onDisable,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(8, 3, 8, 3),
             child: Row(
-              key: ValueKey('${a.title}\u0000$second'),
+              mainAxisSize: MainAxisSize.min,
               children: [
-                TextShimmer(a.title, style: titleStyle, active: !a.waiting),
-                if (second.isNotEmpty) ...[
-                  const SizedBox(width: 6),
-                  Flexible(
-                    child: Text.rich(
-                      TextSpan(children: spans),
-                      maxLines: 1,
-                      softWrap: false,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                Icon(AppIcons.autoApprove, size: 13, color: fg),
+                const SizedBox(width: 5),
+                Flexible(
+                  child: Text(
+                    l10n.chatAutoApproving,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelSmall?.copyWith(color: fg, height: 1.2),
                   ),
-                ],
+                ),
+                const SizedBox(width: 5),
+                Icon(AppIcons.close, size: 11, color: fg),
               ],
             ),
           ),
         ),
-        if (elapsed != null) ...[const SizedBox(width: 8), Text(formatClock(elapsed!), style: clockStyle)],
-      ],
+      ),
     );
   }
 }
