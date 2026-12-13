@@ -97,6 +97,12 @@ bash tooling/build-apk.sh -f arm64 --no-companion
 
 - 本仓库引擎不再支持打包 armv7a 版本的安装包（Node 24 起不再提供 armv7l 的预编译二进制）。
 
+## 贡献
+
+如果您在使用本项目中出现了一些问题，请您通过 GitHub issue 提出。如果您有意愿参与贡献，请通过 GitHub 提交 pull request。
+
+规范：为了保持本项目开发的初衷，请不要在 issue 提出任何加入娱乐性功能的要求，也不要提交任何添加娱乐功能的 PR。
+
 ## 参考
 
 - [FlClash](https://github.com/chen08209/FlClash)：界面参考。`prism_ui`（GPL-3.0）以源码

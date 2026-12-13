@@ -84,6 +84,14 @@ the repository.
 - The bundled engine no longer supports building an armv7a package (Node 24
   stopped shipping armv7l binaries).
 
+## Contributing
+
+If something breaks, open a GitHub issue. If you want to help, send a pull
+request.
+
+House rule: this project keeps its original intent. Please do not ask for
+entertainment features in an issue, and do not send a PR that adds one.
+
 ## Credits
 
 - [FlClash](https://github.com/chen08209/FlClash) — interface reference; its
