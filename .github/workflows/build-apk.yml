@@ -43,6 +43,14 @@ jobs:
       - name: 接受 Android SDK 许可
         run: yes | flutter doctor --android-licenses >/dev/null 2>&1 || true
 
+      # tawcroot 是 release 构建的硬依赖，编译前会校验 NDK 版本必须正好是这个数。
+      - name: 安装 pinned NDK
+        run: |
+          sdk="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          "${sdk}/cmdline-tools/latest/bin/sdkmanager" --install "ndk;28.2.13676358" > /dev/null
+          echo "ANDROID_NDK_HOME=${sdk}/ndk/28.2.13676358" >> "$GITHUB_ENV"
+          sed -n 's/.*Pkg.Revision *= *//p' "${sdk}/ndk/28.2.13676358/source.properties"
+
       - name: Flutter 依赖
         working-directory: SimpleDSH/app
         run: flutter pub get
@@ -72,6 +80,14 @@ jobs:
         run: |
           echo "cache-hit=${{ steps.rt.outputs.cache-hit }}"
           find runtime/out -maxdepth 4 -printf '%y %10s %p\n' 2>/dev/null | head -30 || echo "runtime/out 不存在"
+
+      # 构建成功就立刻存缓存：后面的打包步骤失败也不至于下次重跑 runtime。
+      - name: 保存 runtime 产物
+        if: steps.rt.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: SimpleDSH/runtime/out/arm64-v8a
+          key: runtime-arm64-v8a-1
 
       # 固定签名，才能覆盖安装上一次的测试包；没配 secret 时退回 debug 签名。
       - name: 写入签名配置
