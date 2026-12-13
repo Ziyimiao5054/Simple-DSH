@@ -11,13 +11,11 @@
 //   GlassMode.ultra    → ultra 档：完整光学（色散 + 折射 + 边缘光）
 
 import 'package:flutter/material.dart';
-import 'package:prism_ui/navigation_dock.dart' show ElasticPress;
 import 'package:prism_ui/prism_ui.dart' show LiquidGlass, LiquidGlassStyle;
 
 import '../../themes/surfaces.dart' show GlassMode, GlassStyle, GlassTier;
 import '../theme/glass.dart' show GlassSurface;
 import '../common/pressable.dart';
-import '../../feel/feel.dart';
 
 /// 形状。
 enum GlassButtonShape { circle, stadium, rounded }
@@ -126,30 +124,12 @@ class GlassButton extends StatelessWidget {
     // 没有这层，通透度和手感都不一样。
     if (!enabled) surface = Opacity(opacity: 0.45, child: surface);
 
-    // 实验室「玻璃 + 拉伸」的最终形态：ElasticPress 在外（按下鼓起、拖动
-    // 拉扯、松手弹簧回弹），玻璃在内。ElasticPress 不自带点击，所以点击
-    // 交给内层的 GestureDetector，语义标签也挂在这里。
-    Widget button = ElasticPress(
-      enabled: onTap != null || onLongPress != null,
-      // 按住拖动时 LiquidGlass 的 shader 要逐帧重绘，拖动一长就掉帧：
-      // 这里关掉拉扯（maxPull: 0），只留按下鼓起的静态形变。
-      maxPull: 0,
-      child: Semantics(
-        button: onTap != null,
-        label: semanticLabel ?? tooltip,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          // Pressable 点击时有一声轻震（Feel.tick），换成 ElasticPress 后要自己补回来。
-          onTap: onTap == null
-              ? null
-              : () {
-                  Feel.tick();
-                  onTap!();
-                },
-          onLongPress: onLongPress,
-          child: surface,
-        ),
-      ),
+    Widget button = Pressable(
+      onTap: onTap,
+      onLongPress: onLongPress,
+      growth: 1,
+      semanticLabel: semanticLabel ?? tooltip,
+      child: surface,
     );
     if (tooltip != null) button = Tooltip(message: tooltip!, child: button);
     return button;
