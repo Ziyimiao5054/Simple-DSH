@@ -251,13 +251,20 @@ class _SegmentedPillState<T> extends State<SegmentedPill<T>> with TickerProvider
     }
   }
 
-  void _release() {
+  void _release(double slot) {
     _pointer = null;
+    final at = _downAt;
     _downAt = null;
-    final index = _under;
     final dragged = _dragging;
     _dragging = false;
-    if (dragged) {
+    // 拖动选择已经移除（液态玻璃跟手逐帧重绘太卡），只按松手位置选一段。
+    if (!dragged && at != null) {
+      final index = _positionAt(at.dx, slot).round().clamp(0, widget.segments.length - 1);
+      _under = index;
+      _lensTo(index.toDouble(), _travelSpring);
+      _pick(index, tick: true);
+    } else if (dragged) {
+      final index = _under;
       _lensTo(index.toDouble(), _travelSpring);
       _pick(index, tick: !AppMotion.fluid(context));
     }
@@ -380,16 +387,10 @@ class _SegmentedPillState<T> extends State<SegmentedPill<T>> with TickerProvider
                 _pointer = e.pointer;
               }
             : null,
-        onPointerMove: enabled
-            ? (e) {
-                if (e.pointer != _pointer) return;
-                _follow(e.localPosition, slot);
-              }
-            : null,
         onPointerUp: enabled
             ? (e) {
                 if (e.pointer != _pointer) return;
-                _release();
+                _release(slot);
               }
             : null,
         onPointerCancel: enabled
