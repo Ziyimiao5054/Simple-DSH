@@ -15,15 +15,12 @@ Linux 上，装一个 APK 就能使用。
 
 <table>
 <tr>
-<td align="center"><img src="docs/logo.svg" width="230" alt="主页"><br/><sub>主页</sub></td>
-<td align="center"><img src="docs/logo.svg" width="230" alt="模型菜单"><br/><sub>模型与思考等级</sub></td>
-<td align="center"><img src="docs/logo.svg" width="230" alt="会话抽屉"><br/><sub>会话抽屉</sub></td>
-<td align="center"><img src="docs/logo.svg" width="230" alt="设置"><br/><sub>设置</sub></td>
+<td align="center"><img src="docs/screenshots/1-home.jpg" width="230" alt="主页"><br/><sub>主页</sub></td>
+<td align="center"><img src="docs/screenshots/2-model.jpg" width="230" alt="模型菜单"><br/><sub>模型与思考深度</sub></td>
+<td align="center"><img src="docs/screenshots/3-drawer.jpg" width="230" alt="会话抽屉"><br/><sub>会话抽屉</sub></td>
+<td align="center"><img src="docs/screenshots/4-settings.jpg" width="230" alt="设置"><br/><sub>设置</sub></td>
 </tr>
 </table>
-
-截图还没放进去，位置在 `docs/screenshots/`，按 `1-home.png`、`2-model.png`、`3-drawer.png`、
-`4-settings.png` 命名即可替换。
 
 ## 和 dsh-go 的区别
 

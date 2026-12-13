@@ -16,15 +16,12 @@ Linux environment, one APK to install.
 
 <table>
 <tr>
-<td align="center"><img src="docs/logo.svg" width="230" alt="Home"><br/><sub>Home</sub></td>
-<td align="center"><img src="docs/logo.svg" width="230" alt="Model menu"><br/><sub>Model &amp; effort</sub></td>
-<td align="center"><img src="docs/logo.svg" width="230" alt="Session drawer"><br/><sub>Session drawer</sub></td>
-<td align="center"><img src="docs/logo.svg" width="230" alt="Settings"><br/><sub>Settings</sub></td>
+<td align="center"><img src="docs/screenshots/1-home.jpg" width="230" alt="Home"><br/><sub>Home</sub></td>
+<td align="center"><img src="docs/screenshots/2-model.jpg" width="230" alt="Model menu"><br/><sub>Model &amp; effort</sub></td>
+<td align="center"><img src="docs/screenshots/3-drawer.jpg" width="230" alt="Session drawer"><br/><sub>Session drawer</sub></td>
+<td align="center"><img src="docs/screenshots/4-settings.jpg" width="230" alt="Settings"><br/><sub>Settings</sub></td>
 </tr>
 </table>
-
-Screenshots are not in yet; drop them into `docs/screenshots/` as `1-home.png`,
-`2-model.png`, `3-drawer.png` and `4-settings.png`.
 
 ## What changed from dsh-go
 
