@@ -1,0 +1,144 @@
+{
+  "remoteDirectoryAbsolutePath": "写完整路径，如 /root/workspace 或 C:/Users/me",
+  "remoteDirectoryChoose": "选择",
+  "remoteDirectoryConfirmFolder": "{action}「{name}」",
+  "@remoteDirectoryConfirmFolder": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteDirectoryDefault": "默认工作目录",
+  "remoteDirectoryDocuments": "文档",
+  "remoteDirectoryDocumentsPath": "手机存储/Documents",
+  "remoteDirectoryDownloads": "下载",
+  "remoteDirectoryDownloadsPath": "手机存储/Download",
+  "remoteDirectoryEnterPath": "输入路径",
+  "remoteDirectoryErrCreate": "没能新建文件夹",
+  "remoteDirectoryErrExists": "已经有同名的文件夹",
+  "remoteDirectoryErrUnavailable": "这台主机不能在这里浏览文件夹",
+  "remoteDirectoryErrUnreadable": "打不开这个文件夹",
+  "remoteDirectoryFolderName": "文件夹名称",
+  "remoteDirectoryGo": "前往",
+  "remoteDirectoryHideHidden": "收起隐藏文件夹",
+  "remoteDirectoryHome": "主目录",
+  "remoteDirectoryInvalidName": "名字里不能有「/」",
+  "remoteDirectoryLocations": "位置",
+  "remoteDirectoryNewFolder": "新建文件夹",
+  "remoteDirectoryNoSubfolders": "这里没有子文件夹",
+  "remoteDirectoryParentCaption": "在「{name}」里",
+  "@remoteDirectoryParentCaption": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteDirectoryPhonePath": "手机存储/{path}",
+  "@remoteDirectoryPhonePath": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteDirectoryPhoneStorage": "手机存储",
+  "remoteDirectoryPickerTitle": "选择文件夹",
+  "remoteDirectoryRecent": "最近",
+  "remoteDirectoryRoot": "根目录",
+  "remoteDirectoryShowHidden": "显示 {count} 个隐藏文件夹",
+  "@remoteDirectoryShowHidden": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteDirectoryTruncated": "文件夹太多，只列出了前面一部分",
+  "remoteWorkspace": "工作区",
+  "remoteWorkspaceAdd": "添加工作区",
+  "remoteWorkspaceAdded": "已添加「{name}」",
+  "@remoteWorkspaceAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteWorkspaceAllChats": "全部对话",
+  "remoteWorkspaceChatCount": "{count} 个对话",
+  "@remoteWorkspaceChatCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteWorkspaceCount": "{count} 个工作区",
+  "@remoteWorkspaceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteWorkspaceEmpty": "还没有工作区",
+  "remoteWorkspaceEmptyHint": "把常用的文件夹加进来",
+  "remoteWorkspaceErrAdd": "没能添加工作区",
+  "remoteWorkspaceErrInvalidPath": "这个文件夹不能用作工作区",
+  "remoteWorkspaceErrLoad": "没能读取工作区",
+  "remoteWorkspaceErrNameConflict": "已有同名的工作区",
+  "remoteWorkspaceErrNotFound": "这个工作区已经不在了",
+  "remoteWorkspaceErrRemove": "没能移除工作区",
+  "remoteWorkspaceErrRename": "没能重命名",
+  "remoteWorkspaceErrUnsupported": "这台主机不支持这个操作",
+  "remoteWorkspaceGroup": "分组",
+  "remoteWorkspaceGroupName": "分组名称",
+  "remoteWorkspaceManage": "管理工作区",
+  "remoteWorkspaceName": "工作区名称",
+  "remoteWorkspaceNameRequired": "起个名字",
+  "remoteWorkspaceNewChatHere": "在这里新建对话",
+  "remoteWorkspaceNewGroup": "新建分组",
+  "remoteWorkspaceNoChats": "没有对话",
+  "remoteWorkspaceRemove": "移除",
+  "remoteWorkspaceRemoveAction": "移除工作区",
+  "remoteWorkspaceRemoveBody": "文件夹和对话都会保留",
+  "remoteWorkspaceRemoveTitle": "移除「{name}」？",
+  "@remoteWorkspaceRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteWorkspaceRemoved": "已移除「{name}」",
+  "@remoteWorkspaceRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteWorkspaceRename": "重命名工作区",
+  "remoteWorkspaceSwitcherSemantics": "工作区：{name}。切换工作区",
+  "@remoteWorkspaceSwitcherSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteWorkspaceUngrouped": "未分组",
+  "remoteWorkspaceUnpin": "取消置顶",
+  "stateRemoteUploadLimit": "主机拒绝了上传，请检查文件大小或稍后重试",
+  "stateRemoteUploadNameInvalid": "文件名不受主机支持，请去掉特殊字符或缩短后再试",
+  "stateRemoteUploadTooLarge": "文件超过远程上传协议的大小上限",
+  "stateRemoteUploadUnsupported": "这台主机不支持文件上传，请更新主机上的 Remote 插件后重连",
+  "stateRemoteUploadWorkspaceChanged": "工作目录已变化，请确认后重新上传",
+  "stateRemoteUploadWorkspaceUnavailable": "当前对话没有可写的工作目录",
+  "stateWorkspaceFilesHint": "已上传到当前工作区的文件："
+}

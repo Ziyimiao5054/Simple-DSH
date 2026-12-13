@@ -1,0 +1,39 @@
+# 构建产物与本机缓存（不入库）
+**/build/
+**/.dart_tool/
+**/.gradle/
+**/node_modules/
+**/.work/
+**/.cache/
+runtime/out/
+runtime/out-*/
+runtime/.work/
+
+# 本机相关配置
+local.properties
+*.iml
+.idea/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# 打包与签名（绝不入库）
+*.apk
+*.aab
+*.jks
+*.keystore
+key.properties
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
+
+# 交接文档、助手工作痕迹、临时脚本（不入库）
+AGENTS.md
+CLAUDE.md
+HANDOVER.md
+.agents/
+.workbuddy/
+.harness-tmp/
+*.orig
+*.rej
+*.bak

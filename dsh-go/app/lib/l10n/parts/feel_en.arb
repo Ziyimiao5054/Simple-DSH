@@ -1,0 +1,12 @@
+{
+  "feelSection": "Sounds & haptics",
+  "feelHaptics": "Haptic feedback",
+  "feelHapticsHint": "A light tap when you press or switch; done, waiting for your OK, a question and an error each have their own rhythm",
+  "feelStreamHaptics": "Haptics while replying",
+  "feelStreamHapticsHint": "Felt as a reply comes in: words faintly, a new paragraph a little firmer, code crisper, a tap as each tool starts and returns",
+  "feelSounds": "UI sounds",
+  "feelLaunchSound": "Launch sound",
+  "searchKwFeelHaptics": "vibration,vibrate,haptics,taptic,touch feedback",
+  "searchKwFeelSounds": "sound,sounds,sound effects,chime,audio,silent,volume,media volume,ringer",
+  "searchKwFeelLaunchSound": "launch sound,startup sound,splash,launch screen,chime"
+}

@@ -1,0 +1,22 @@
+{
+  "prismBack": "Back",
+  "prismCancel": "Cancel",
+  "prismClearSearch": "Clear search",
+  "prismClose": "Close",
+  "prismCopy": "Copy",
+  "prismCut": "Cut",
+  "prismDialog": "Dialog",
+  "prismHidePassword": "Hide password",
+  "prismMore": "More",
+  "prismNoSearchResults": "No matching results",
+  "prismPaste": "Paste",
+  "prismReset": "Reset",
+  "prismSearch": "Search",
+  "prismSelect": "Select",
+  "prismSelectAll": "Select all",
+  "prismShowLess": "Show less",
+  "prismShowMore": "Show more",
+  "prismShowPassword": "Show password",
+  "prismSort": "Sort",
+  "prismSubmit": "Submit"
+}

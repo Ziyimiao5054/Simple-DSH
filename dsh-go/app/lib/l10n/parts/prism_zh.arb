@@ -1,0 +1,22 @@
+{
+  "prismBack": "返回",
+  "prismCancel": "取消",
+  "prismClearSearch": "清除搜索",
+  "prismClose": "关闭",
+  "prismCopy": "复制",
+  "prismCut": "剪切",
+  "prismDialog": "对话框",
+  "prismHidePassword": "隐藏密码",
+  "prismMore": "更多",
+  "prismNoSearchResults": "没有匹配的结果",
+  "prismPaste": "粘贴",
+  "prismReset": "重置",
+  "prismSearch": "搜索",
+  "prismSelect": "选择",
+  "prismSelectAll": "全选",
+  "prismShowLess": "收起",
+  "prismShowMore": "展开",
+  "prismShowPassword": "显示密码",
+  "prismSort": "排序",
+  "prismSubmit": "确定"
+}

@@ -1,0 +1,144 @@
+{
+  "remoteDirectoryAbsolutePath": "Enter the full path, like /root/workspace or C:/Users/me",
+  "remoteDirectoryChoose": "Choose",
+  "remoteDirectoryConfirmFolder": "{action} “{name}”",
+  "@remoteDirectoryConfirmFolder": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteDirectoryDefault": "Default working directory",
+  "remoteDirectoryDocuments": "Documents",
+  "remoteDirectoryDocumentsPath": "Phone storage/Documents",
+  "remoteDirectoryDownloads": "Downloads",
+  "remoteDirectoryDownloadsPath": "Phone storage/Download",
+  "remoteDirectoryEnterPath": "Enter path",
+  "remoteDirectoryErrCreate": "Couldn’t create folder",
+  "remoteDirectoryErrExists": "A folder with this name already exists",
+  "remoteDirectoryErrUnavailable": "This host can’t browse folders here",
+  "remoteDirectoryErrUnreadable": "Couldn’t open this folder",
+  "remoteDirectoryFolderName": "Folder name",
+  "remoteDirectoryGo": "Go",
+  "remoteDirectoryHideHidden": "Hide hidden folders",
+  "remoteDirectoryHome": "Home",
+  "remoteDirectoryInvalidName": "Name can’t contain “/”",
+  "remoteDirectoryLocations": "Locations",
+  "remoteDirectoryNewFolder": "New folder",
+  "remoteDirectoryNoSubfolders": "No subfolders here",
+  "remoteDirectoryParentCaption": "In “{name}”",
+  "@remoteDirectoryParentCaption": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteDirectoryPhonePath": "Phone storage/{path}",
+  "@remoteDirectoryPhonePath": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteDirectoryPhoneStorage": "Phone storage",
+  "remoteDirectoryPickerTitle": "Choose folder",
+  "remoteDirectoryRecent": "Recent",
+  "remoteDirectoryRoot": "Root",
+  "remoteDirectoryShowHidden": "{count, plural, other{Show {count} hidden folders} =1{Show 1 hidden folder}}",
+  "@remoteDirectoryShowHidden": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteDirectoryTruncated": "Too many folders. Only the first ones are listed.",
+  "remoteWorkspace": "Workspace",
+  "remoteWorkspaceAdd": "Add workspace",
+  "remoteWorkspaceAdded": "Added “{name}”",
+  "@remoteWorkspaceAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteWorkspaceAllChats": "All chats",
+  "remoteWorkspaceChatCount": "{count, plural, other{{count} chats} =1{1 chat}}",
+  "@remoteWorkspaceChatCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteWorkspaceCount": "{count, plural, other{{count} workspaces} =1{1 workspace}}",
+  "@remoteWorkspaceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remoteWorkspaceEmpty": "No workspaces yet",
+  "remoteWorkspaceEmptyHint": "Add the folders you use most",
+  "remoteWorkspaceErrAdd": "Couldn’t add workspace",
+  "remoteWorkspaceErrInvalidPath": "This folder can’t be used as a workspace",
+  "remoteWorkspaceErrLoad": "Couldn’t load workspaces",
+  "remoteWorkspaceErrNameConflict": "A workspace with this name already exists",
+  "remoteWorkspaceErrNotFound": "This workspace no longer exists",
+  "remoteWorkspaceErrRemove": "Couldn’t remove workspace",
+  "remoteWorkspaceErrRename": "Couldn’t rename",
+  "remoteWorkspaceErrUnsupported": "This host doesn’t support this action",
+  "remoteWorkspaceGroup": "Group",
+  "remoteWorkspaceGroupName": "Group name",
+  "remoteWorkspaceManage": "Manage workspaces",
+  "remoteWorkspaceName": "Workspace name",
+  "remoteWorkspaceNameRequired": "Give it a name",
+  "remoteWorkspaceNewChatHere": "New chat here",
+  "remoteWorkspaceNewGroup": "New group",
+  "remoteWorkspaceNoChats": "No chats",
+  "remoteWorkspaceRemove": "Remove",
+  "remoteWorkspaceRemoveAction": "Remove workspace",
+  "remoteWorkspaceRemoveBody": "Folder and chats stay",
+  "remoteWorkspaceRemoveTitle": "Remove “{name}”?",
+  "@remoteWorkspaceRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteWorkspaceRemoved": "Removed “{name}”",
+  "@remoteWorkspaceRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteWorkspaceRename": "Rename workspace",
+  "remoteWorkspaceSwitcherSemantics": "Workspace: {name}. Switch workspace",
+  "@remoteWorkspaceSwitcherSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remoteWorkspaceUngrouped": "Ungrouped",
+  "remoteWorkspaceUnpin": "Unpin",
+  "stateRemoteUploadLimit": "The host refused the upload. Check the file size or try again later.",
+  "stateRemoteUploadNameInvalid": "The host rejected the filename. Shorten it or remove special characters and try again.",
+  "stateRemoteUploadTooLarge": "The file exceeds the remote upload protocol's size limit",
+  "stateRemoteUploadUnsupported": "This host does not support file uploads. Update its Remote plugin and reconnect.",
+  "stateRemoteUploadWorkspaceChanged": "The working directory changed. Check it before uploading again.",
+  "stateRemoteUploadWorkspaceUnavailable": "This chat has no writable working directory",
+  "stateWorkspaceFilesHint": "Files uploaded to the current workspace:"
+}
