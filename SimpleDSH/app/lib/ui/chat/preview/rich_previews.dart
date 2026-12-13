@@ -162,7 +162,7 @@ class _WebPreviewState extends ConsumerState<_WebPreview> {
         [
           controller.setJavaScriptMode(JavaScriptMode.unrestricted),
           // What a browser shows under a page that sets no background.
-          controller.setBackgroundColor(widget.svg ? theme.colorScheme.surface : Colors.white),
+          controller.setBackgroundColor(theme.colorScheme.surface),
           controller.setNavigationDelegate(
             NavigationDelegate(
               onNavigationRequest: (request) => _navigate(server, request),

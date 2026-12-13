@@ -305,8 +305,8 @@ class SessionsDrawer extends ConsumerWidget {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final panel = DshSurfaces.of(context).sheet.copyWith(
       blurSigma: 0,
-      fill: dark ? const Color(0xFF1B1B1E) : const Color(0xFFFFFFFF),
-      fallbackFill: dark ? const Color(0xFF1B1B1E) : const Color(0xFFFFFFFF),
+      fill: dark ? Colors.black : const Color(0xFFFFFFFF),
+      fallbackFill: dark ? Colors.black : const Color(0xFFFFFFFF),
     );
     if (motion == null) {
       return GlassSurface(tier: GlassTier.sheet, style: panel, borderRadius: radius, child: content);
