@@ -120,7 +120,7 @@ class QuickPanel extends ConsumerWidget {
     // 纯白、不采样背景：这块面板从屏幕边缘滑出时铺满右边一整列，玻璃每帧都要
     // 把身后的对话重采样一遍；低端机上滑入、翻页都会卡。改成不透明填充后，
     // 整层 BackdropFilter 都不建。
-    final fill = theme.brightness == Brightness.dark ? theme.colorScheme.surface : Colors.white;
+    final fill = theme.brightness == Brightness.dark ? Colors.black : Colors.white;
     final solid = GlassStyle(
       fill: fill,
       fallbackFill: fill,

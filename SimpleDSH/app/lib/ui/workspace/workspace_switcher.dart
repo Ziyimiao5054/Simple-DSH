@@ -107,7 +107,7 @@ Future<void> showWorkspaceSheet(BuildContext context, {required VoidCallback onM
     context,
     isScrollControlled: true,
     glass: false,
-    backgroundColor: Theme.of(context).brightness == Brightness.dark ? null : Colors.white,
+    backgroundColor: Theme.of(context).brightness == Brightness.dark ? Colors.black : Colors.white,
     builder: (_) => const WorkspaceSheet(),
   );
   if (!context.mounted) return;
