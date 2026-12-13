@@ -56,7 +56,7 @@ installed and ready.
 Requires Flutter 3.50+ (Dart SDK `^3.13.4`), JDK 21+, Android SDK and NDK.
 
 ```bash
-cd dsh-go/app
+cd SimpleDSH/app
 flutter pub get
 flutter analyze
 flutter test
@@ -74,14 +74,14 @@ in this repository.
 
 - **UI reference: [FlClash](https://github.com/chen08209/FlClash)** — the visual
   language, liquid glass and press physics follow this project. Its `prism_ui`
-  package (GPL-3.0) is vendored at `dsh-go/packages/prism_ui/`.
+  package (GPL-3.0) is vendored at `SimpleDSH/packages/prism_ui/`.
 - **Original project: [dsh-go](https://github.com/ccch1mneyyy/dsh-Go)** — this
   repository is its slimmed-down Android-only rewrite.
 
 ## License
 
 [AGPL-3.0](LICENSE). Vendored third-party code keeps its own license; see
-`dsh-go/THIRD_PARTY_NOTICES.md`.
+`SimpleDSH/THIRD_PARTY_NOTICES.md`.
 
 ## Disclaimer
 

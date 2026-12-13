@@ -77,16 +77,16 @@ Flutter 写的界面、Dart 写的客户端、跑在 PRoot 里的引擎，一个
 |---|---|
 | 目标设备（已验证） | arm64-v8a Android 手机（Redmi K60 / HyperOS，1440×3200 @120Hz） |
 | 系统版本 | Android 8.0 及以上 |
-| 分发方式 | 非 Google Play（`targetSdk 28` 是刻意选择，见 `dsh-go/docs/architecture.md`） |
+| 分发方式 | 非 Google Play（`targetSdk 28` 是刻意选择，见 `SimpleDSH/docs/architecture.md`） |
 | 其他架构 | x64 仅用于模拟器调试 |
 | 其他机型 | 未逐一验证，手机操控依赖厂商无障碍实现，可能不可用 |
 
 ## 构建
 
-需要 Flutter 3.50 及以上（Dart SDK `^3.13.4`）、JDK 21 及以上、Android SDK 与 NDK（版本见 `dsh-go/app/android/app/build.gradle.kts`）。
+需要 Flutter 3.50 及以上（Dart SDK `^3.13.4`）、JDK 21 及以上、Android SDK 与 NDK（版本见 `SimpleDSH/app/android/app/build.gradle.kts`）。
 
 ```bash
-cd dsh-go/app
+cd SimpleDSH/app
 flutter pub get
 flutter analyze
 flutter test
@@ -119,20 +119,20 @@ bash tooling/build-apk.sh -f arm64 --no-companion
 ## 参考与致谢
 
 - **UI 参考：[FlClash](https://github.com/chen08209/FlClash)**
-  界面的视觉语言、液态玻璃与弹性按压的实现思路都来自这个项目。其中 `prism_ui`（GPL-3.0）以源码内嵌方式放在 `dsh-go/packages/prism_ui/`，不是外部引用。
+  界面的视觉语言、液态玻璃与弹性按压的实现思路都来自这个项目。其中 `prism_ui`（GPL-3.0）以源码内嵌方式放在 `SimpleDSH/packages/prism_ui/`，不是外部引用。
 - **原项目：[dsh-go](https://github.com/ccch1mneyyy/dsh-Go)**
   本仓库是它的精简重写版：只保留 Android 一端，界面按 FlClash 的语言重做，并去掉了与手机无关的部分。
 - **[DeepSeek Harness](https://github.com/deepseek-ai)**：引擎本体。
 - **Phase**（MIT，作者授权）：手机操控部分的无障碍与虚拟屏实现。
-- 界面图标来自 Material Symbols；字体与其余第三方组件见 `dsh-go/THIRD_PARTY_NOTICES.md`。
+- 界面图标来自 Material Symbols；字体与其余第三方组件见 `SimpleDSH/THIRD_PARTY_NOTICES.md`。
 
 ## 许可证
 
 本项目以 [AGPL-3.0](LICENSE) 发布。内嵌的第三方代码按各自许可使用：
 
-- `dsh-go/packages/prism_ui/`：GPL-3.0（GPLv3 与 AGPLv3 可组合，见 GPLv3 §13）
+- `SimpleDSH/packages/prism_ui/`：GPL-3.0（GPLv3 与 AGPLv3 可组合，见 GPLv3 §13）
 - Phase：MIT（作者授权）
-- 其余见 `dsh-go/THIRD_PARTY_NOTICES.md`
+- 其余见 `SimpleDSH/THIRD_PARTY_NOTICES.md`
 
 ## 声明
 

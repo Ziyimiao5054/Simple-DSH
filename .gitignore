@@ -5,9 +5,9 @@
 **/node_modules/
 **/.work/
 **/.cache/
-runtime/out/
-runtime/out-*/
-runtime/.work/
+**/runtime/out/
+**/runtime/out-*/
+**/runtime/.work/
 
 # 本机相关配置
 local.properties
