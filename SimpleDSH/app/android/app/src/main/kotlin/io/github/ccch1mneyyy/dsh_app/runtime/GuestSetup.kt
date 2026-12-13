@@ -39,6 +39,12 @@ object GuestSetup {
         |- 已预装 node / npm / pnpm、python3 / pip、git；npm 和 pnpm 默认用国内镜像 registry.npmmirror.com。缺别的工具可以 `apt-get update && apt-get install -y <包名>`（需要联网）。
         |- 手机屏幕小：回复尽量简洁，代码块不要太宽；用用户使用的语言回答。
         |
+        |## 出错时
+        |
+        |- 工具或命令报错后不要沉默，也不要卡在那里：先判断是否致命。
+        |- 不致命（参数写错、路径不存在、临时网络抖动、权限不足但能换条路）就直接修正并继续，别停下来问用户。
+        |- 致命（缺凭据、运行环境不可用、需要用户授权、可能破坏数据）就停止本轮，用一两句话说明卡在哪、需要用户做什么。
+        |
         |## 界面与技能
         |
         |- 这个 App 的对话界面是 Flutter 原生界面，不是 Harness Web Client。改 App 自己的样子用 dsh-go-ui（ui.json）；给 App 加胶囊、菜单项、状态条、原生面板、工具卡这类功能用 dsh-go-plugin；只有用户明确要做 Cordis 插件、或要改 Harness 网页版 / 桌面端时，才用官方 cordis-plugin-development 等技能。
@@ -56,6 +62,12 @@ object GuestSetup {
         |- The default working directory is `/root/workspace`. {STORAGE_LINE}
         |- node / npm / pnpm, python3 / pip, and git are preinstalled; npm and pnpm use the Chinese mirror registry.npmmirror.com by default. If other tools are missing, you can use `apt-get update && apt-get install -y <package-name>` (requires network access).
         |- Phone screens are small: keep replies as concise as possible and avoid overly wide code blocks; reply in the language the user uses.
+        |
+        |## When something fails
+        |
+        |- Never go silent or stall after a tool or command error: decide first whether it is fatal.
+        |- Not fatal (bad argument, missing path, transient network, a permission you can route around): fix it and continue; do not stop to ask.
+        |- Fatal (missing credentials, unusable runtime, needs the user's approval, could destroy data): stop the turn and tell the user in one or two sentences what blocked you and what they need to do.
         |
         |## Interface and skills
         |
