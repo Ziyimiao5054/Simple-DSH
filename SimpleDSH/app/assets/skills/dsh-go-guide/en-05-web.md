@@ -17,7 +17,7 @@ Tap the app logo at the top left of the page (above the sidebar on wide screens,
 
 - **Switch to native**: back to the current chat.
 - **App settings**: the app's full settings.
-- **Switch host**: change hosts; the current one is shown on the right.
+- Switch host: change hosts; the current one is shown on the right.
 
 ## Phone layout
 
@@ -40,5 +40,5 @@ Further down **Interface** are DSH Web's own options, kept in the current host's
 ## If it won't open
 
 - **This phone**: if the engine isn't running, tap **Start engine**; if DSH isn't installed on this phone, tap **Install runtime**.
-- **SSH hosts**: DSH Web appears once the host is connected.
+- SSH hosts: DSH Web appears once the host is connected.
 - DSH Remote hosts: the host needs DS Harness Remote plugin 0.6.6 or later with DSH Web running; see [Open DSH Web on a Remote host](03-engine-hosts.md#open-dsh-web-on-a-remote-host).

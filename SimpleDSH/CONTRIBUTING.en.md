@@ -78,7 +78,7 @@ python3 app/tool/l10n_merge.py
 python3 app/tool/l10n_merge.py --check
 ```
 
-**User guide:** edit `docs/guide/` (the HarmonyOS guide is `docs/guide/harmony/`; when a feature differs there, edit both), then synchronize the app's bundled guide skill:
+**User guide:** edit `docs/guide/`, then synchronize the app's bundled guide skill:
 
 ```bash
 python3 app/tool/guide_sync.py

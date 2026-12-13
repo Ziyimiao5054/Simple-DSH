@@ -58,7 +58,7 @@ SeatContext _seat({
 
 SeatInventory _inventory({
   ClientInventoryTier tier = ClientInventoryTier.bridge,
-  bool routeGuard = false,
+  bool routeGuard = true,
   Map<String, PluginClientInfo> packages = const {},
 }) => SeatInventory(tier: tier, routeGuard: routeGuard, packages: packages, webReachable: true);
 
@@ -159,7 +159,7 @@ void main() {
     });
 
     test('the budget is asked per spec and can refuse one', () {
-      final budget = _VetoBudget({'ssh|box|page|settings.section|b|'});
+      final budget = _VetoBudget({'local|local|page|settings.section|b|'});
       final items = plan(Slots.settingsSection, [
         _o(Slots.settingsSection, 'a', cell: 'a'),
         _o(Slots.settingsSection, 'b', cell: 'b'),
@@ -178,7 +178,10 @@ void main() {
     test('the local engine gets islands only behind the route guard', () {
       final occupants = [_o(Slots.settingsSection, 'p', cell: 'x')];
       final local = _seat(host: HostRef.local);
-      expect(modes(plan(Slots.settingsSection, occupants, seat: local)), [(SeatMode.webLink, 'p')]);
+      expect(
+        modes(plan(Slots.settingsSection, occupants, seat: local, inventory: _inventory(routeGuard: false))),
+        [(SeatMode.webLink, 'p')],
+      );
       expect(modes(plan(Slots.settingsSection, occupants, seat: local, inventory: _inventory(routeGuard: true))), [
         (SeatMode.island, 'p'),
       ]);

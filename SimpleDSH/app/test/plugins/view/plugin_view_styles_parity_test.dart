@@ -8,7 +8,9 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   final kit = Directory('../sdk/plugin-kit');
   test('App and SDK agree on v2 diagnostics and 256 quantised colour corrections', () {
-    final process = Process.runSync('node', ['${kit.path}/test/style-parity.mjs']);
+    // Windows 上子进程输出默认按系统码页解码，中文诊断会变成乱码。
+    final process = Process.runSync('node', ['${kit.path}/test/style-parity.mjs'],
+        stdoutEncoding: const Utf8Codec(), stderrEncoding: const Utf8Codec());
     expect(process.exitCode, 0, reason: '${process.stderr}');
     final expected = jsonDecode(process.stdout as String) as Map;
     final inputs = jsonDecode(File('${kit.path}/test/parity/style-inputs.json').readAsStringSync()) as List;

@@ -5,7 +5,7 @@
 Check the host status at the bottom of the chat list:
 
 - **This phone**: open the engine page to check status and **Logs**; on startup failure, the failure card links straight to logs and diagnostics.
-- **Remote host**: the remote host page offers targeted actions such as **Reconnect**, **Sign in again** or **Trust again**.
+- Remote host: the remote host page offers targeted actions such as **Reconnect**, **Sign in again** or Trust again.
 - If no model is configured, **Choose model** prompts you to enter an API key or add a provider.
 
 Reset and uninstall both erase on-device data; you rarely need them for troubleshooting.
@@ -65,14 +65,13 @@ Screen off, locking the phone, or 3 idle minutes without a phone action ends the
 
 ## The floating bar is in the way
 
-Drag the bar to the left, center or right at any height, drag it off a side edge to shrink it to a ball, or tap the icon at its left end (or **Shrink to a ball** in the expanded card). To let it fold away automatically, turn on **Collapse when idle** (off by default) under the floating bar settings so an idle capsule shrinks to a ball on its own; idle balls fade and tuck half off-edge, and you can lower **Idle opacity** further.
+Drag the bar to the left, center or right at any height, drag it off a side edge to shrink it to a ball, or tap the icon at its left end (or Shrink to a ball in the expanded card). To let it fold away automatically, turn on **Collapse when idle** (off by default) under the floating bar settings so an idle capsule shrinks to a ball on its own; idle balls fade and tuck half off-edge, and you can lower **Idle opacity** further.
 
 ## The pet is gone
 
-- Not in chats: if set to **None**, pick a pet again; if hidden for an hour, tap **Show now**.
-- Not outside the app: verify **Show outside the app** is on and overlay permission is granted. **When to show** defaults to **When active** (hides after 5 quiet minutes); if hidden for today, tap **Restore** on the pet page. It also hides while the app is in the foreground or during phone control.
+- Not in chats: if set to **None**, pick a pet again; if hidden for an hour, tap Show now.
+- Not outside the app: verify Show outside the app is on and overlay permission is granted. When to show defaults to When active (hides after 5 quiet minutes); if hidden for today, tap **Restore** on the pet page. It also hides while the app is in the foreground or during phone control.
 
-See [Pets](06-pets.md).
 
 ## A plugin is installed but doesn't show up
 
@@ -91,7 +90,7 @@ Anonymous usage statistics are on by default (toggle on the welcome screen or he
 
 ## Local text recognition and Google ML Kit
 
-<!-- nav: commonSettings,hubSettingsPhoneControl -->
+<!-- nav: commonSettings,phoneControlTitle -->
 `Settings › Phone control`
 
 - Android Phone control uses bundled Google ML Kit Chinese text recognition (`com.google.mlkit:text-recognition-chinese:16.0.1`) by default; turn it off under **More settings** -> **Text recognition**. Recognition runs on device and never sends screenshots or text to Google (they may be sent to your configured model), while Google's SDK collects device model, app version and timing telemetry independently of the anonymous stats switch above.

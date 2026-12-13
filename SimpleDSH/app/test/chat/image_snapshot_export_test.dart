@@ -16,6 +16,9 @@ const _session = 'session';
 Artifact _image(int turn, {bool snapshot = true, String path = '/workspace/chart.png'}) =>
     Artifact(path: path, origin: ArtifactOrigin.linked, turn: turn, snapshotImage: snapshot);
 
+/// 路径断言两边都换成 POSIX 分隔符再比：Windows 上目录与文件名的拼接用的是 `\`。
+String slash(String path) => path.replaceAll('\\', '/');
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Directory root;
@@ -49,7 +52,7 @@ void main() {
     final entries = await cache.list(followLinks: false).toList();
     return entries
         .whereType<Directory>()
-        .where((entry) => entry.path.split('/').last.startsWith('image-snapshot-export-'))
+        .where((entry) => slash(entry.path).split('/').last.startsWith('image-snapshot-export-'))
         .toList();
   }
 
@@ -90,12 +93,12 @@ void main() {
     final artifacts = files();
     final old = _image(1);
     final durable = await artifacts.materialize(_session, old);
-    expect(durable.path, startsWith('${support.path}/image-snapshots/'));
+    expect(slash(durable.path), startsWith(slash('${support.path}/image-snapshots/')));
     await overwrite('current image');
     final nativeCopies = <File>[];
     native = (method, path) async {
-      expect(path, startsWith('${cache.path}/image-snapshot-export-'));
-      expect(path, isNot(startsWith('${support.path}/')));
+      expect(slash(path), startsWith(slash('${cache.path}/image-snapshot-export-')));
+      expect(slash(path), isNot(startsWith(slash('${support.path}/'))));
       expect(File(path).uri.pathSegments.last, 'chart.png');
       // The real Harmony handlers copy before settling their Dart Future.
       nativeCopies.add(await File(path).copy('${root.path}/native-${nativeCopies.length}.png'));
@@ -217,7 +220,7 @@ void main() {
     await artifacts.share(_session, _image(1));
     expect(calls, hasLength(3));
     for (final call in calls) {
-      expect(call.path, startsWith('${support.path}/image-snapshots/'));
+      expect(slash(call.path), startsWith(slash('${support.path}/image-snapshots/')));
       expect(await File(call.path).readAsString(), 'old image');
     }
     expect(await exports(), isEmpty);

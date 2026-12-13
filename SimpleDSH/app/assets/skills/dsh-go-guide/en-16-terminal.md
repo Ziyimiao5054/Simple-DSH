@@ -28,4 +28,4 @@ Tap the terminal to reopen the on-screen keyboard, or choose **More**, then **Sh
 - If a remote host disconnects, its terminal keeps running; reconnect and open the page to attach again.
 - Stopping or resetting the on-device engine also ends the processes in its terminals.
 
-Related: [Engine and remote hosts](03-engine-hosts.md).
+Related: [This phone's engine](03-engine-hosts.md).
