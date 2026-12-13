@@ -987,6 +987,14 @@ class _ModelGrid extends StatelessWidget {
 
 /// 一张模型卡:短名(最多两行)+ 一行描述,右上角选择圈。选中时卡面染一层
 /// 很淡的主色、描一圈主色细边、圈里是实心对勾 —— 这一屏唯一的实心主色。
+/// 不参与“更强/更快”标记的模型：DeepSeek V4 Pro 这一档。
+/// 只按模型 id / 名字匹配，目录换名字时改这里即可。
+bool _isUnrankedPro(ModelInfo model) {
+  final id = model.id.toLowerCase();
+  final name = model.name.toLowerCase();
+  return id.contains('v4-pro') || id.contains('v4p') || name.contains('v4 pro') || name.contains('v4p');
+}
+
 class _ModelCard extends StatelessWidget {
   const _ModelCard({super.key, required this.model, required this.selected, required this.onTap});
 
@@ -1006,7 +1014,10 @@ class _ModelCard extends StatelessWidget {
     final colors = theme.colorScheme;
     final dsh = DshColors.of(context);
     final dark = theme.brightness == Brightness.dark;
-    final description = model.description?.trim();
+    final rawDescription = model.description?.trim();
+    // DeepSeek V4 Pro 的描述是目录里的宣传语（“更强的推理与编码”之类），
+    // 不代表实际能力排序，按产品要求不给它任何标记。
+    final description = _isUnrankedPro(model) && (rawDescription?.isNotEmpty ?? false) ? null : rawDescription;
     final name = shortModelName(model.name);
     final duration = AppMotion.of(context, AppMotion.quick);
     return Semantics(
@@ -1046,11 +1057,10 @@ class _ModelCard extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    // 14 / two lines: the row leaves the name ~109 dp on a
-                    // 390 dp phone, so "GPT 5.6 Terra" at titleMedium's 16 was
-                    // cut after the first words.
+                    // 名字放不下时换行，不截断成省略号：模型名本身就是选择的
+                    // 依据，截掉尾巴会让人分不清同系列的版本（V4 Pro / V4 等）。
                     Expanded(
-                      child: Text(name, maxLines: 2, overflow: TextOverflow.ellipsis, style: nameStyle(theme)),
+                      child: Text(name, softWrap: true, style: nameStyle(theme)),
                     ),
                     const SizedBox(width: 8),
                     _CheckMark(selected: selected),

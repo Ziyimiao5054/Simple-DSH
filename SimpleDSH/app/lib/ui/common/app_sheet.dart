@@ -65,6 +65,7 @@ Future<T?> showAppSheet<T>(
   double? heightFactor,
   bool isScrollControlled = false,
   bool glass = true,
+  Color? backgroundColor,
   SheetDismissal? dismissal,
   void Function(ModalRoute<Object?> route, Route<dynamic>? nextRoute)? onRouteChanged,
 }) {
@@ -106,7 +107,7 @@ Future<T?> showAppSheet<T>(
     showDragHandle: false,
     enableDrag: draggable,
     isDismissible: draggable,
-    backgroundColor: glass ? Colors.transparent : null,
+    backgroundColor: glass ? Colors.transparent : backgroundColor,
     elevation: 0,
     // 曲线也会被采纳(包括下拉松手后的剩余行程)。
     sheetAnimationStyle: AppMotion.reduced(context)

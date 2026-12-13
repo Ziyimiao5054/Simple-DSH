@@ -101,9 +101,13 @@ enum _SheetAction { add, manage }
 
 /// 「工作区」: 全部对话, the host's workspaces, 「添加工作区」, 「管理工作区」.
 Future<void> showWorkspaceSheet(BuildContext context, {required VoidCallback onManage}) async {
+  // 纯白不透明：这块弹层背后是整页对话，玻璃铺满一屏每帧都要重采样一次背景，
+  // 在低端机上开弹层会明显掉帧。这里不用玻璃，直接给不透明白底。
   final action = await showAppSheet<_SheetAction>(
     context,
     isScrollControlled: true,
+    glass: false,
+    backgroundColor: Theme.of(context).brightness == Brightness.dark ? null : Colors.white,
     builder: (_) => const WorkspaceSheet(),
   );
   if (!context.mounted) return;
