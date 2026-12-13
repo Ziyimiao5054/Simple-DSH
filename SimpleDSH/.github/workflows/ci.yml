@@ -304,7 +304,7 @@ jobs:
       - name: Test this shard's bundles
         if: github.event_name == 'pull_request' && matrix.split_file == 'none'
         run: |
-          python3 tool/bundle_tests.py --shard ${{ matrix.shard }}/10 --without "$SPLIT_PAGE_TEST" --without "$SPLIT_VISIT_TEST" > "$RUNNER_TEMP/targets.txt"
+          python3 tool/bundle_tests.py --shard ${{ matrix.shard }}/10 > "$RUNNER_TEMP/targets.txt"
           flutter test --no-pub --concurrency=4 --reporter github --file-reporter "json:$RUNNER_TEMP/bundles.json" $(cat "$RUNNER_TEMP/targets.txt") && exit
           # No report means flutter test stopped before any test (a build hook, say); its output above says why.
           test -s "$RUNNER_TEMP/bundles.json" || exit 1
@@ -320,11 +320,7 @@ jobs:
       # Split by file, not with --total-shards: that still compiles every file on every shard.
       - name: Test this shard's files one by one
         if: github.event_name != 'pull_request' && matrix.split_file == 'none'
-        run: flutter test --no-pub --concurrency=4 --reporter github $(find test -name '*_test.dart' | grep -vxF -e "$SPLIT_PAGE_TEST" -e "$SPLIT_VISIT_TEST" | sort | awk 'NR % 10 == ${{ matrix.shard }}')
-      # One compile, split cases across dedicated runners for the slowest outlier suites.
-      - name: Test part of a split suite
-        if: matrix.split_file != 'none'
-        run: flutter test --no-pub --reporter github --total-shards ${{ matrix.split_total }} --shard-index ${{ matrix.split_index }} "${{ matrix.split_file }}"
+        run: flutter test --no-pub --concurrency=4 --reporter github $(find test -name '*_test.dart' | sort | awk 'NR % 10 == ${{ matrix.shard }}')
       - name: Keep golden diffs
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
