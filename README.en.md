@@ -78,9 +78,10 @@ The Linux runtime (Ubuntu rootfs, Node, proot) has to be assembled on an x86_64
 Linux host into `SimpleDSH/runtime/out/arm64-v8a/`; those binaries stay out of
 the repository.
 
-There is no armv7 build: Node 24 stopped shipping armv7l binaries
-([announcement](https://nodejs.org/tr/blog/migrations/v22-to-v24)), so the bundled
-engine cannot run on 32-bit ARM.
+## Known limitations
+
+- The bundled engine no longer supports building an armv7a package (Node 24
+  stopped shipping armv7l binaries).
 
 ## Credits
 

@@ -94,9 +94,9 @@ bash tooling/build-apk.sh -f arm64 --no-companion
 引擎的 Linux 运行时（Ubuntu rootfs、Node、proot）要在 x86_64 的 Linux 上单独组，
 放在 `SimpleDSH/runtime/out/arm64-v8a/`，仓库里不带这些二进制。
 
-armv7 的包暂时打不了：Node 24 不再提供 armv7l 的预编译二进制
-（[官方公告](https://nodejs.org/tr/blog/migrations/v22-to-v24)），内置引擎在 32 位 ARM
-上跑不起来。
+## 已知限制
+
+- 本仓库引擎不再支持打包 armv7a 版本的安装包（Node 24 起不再提供 armv7l 的预编译二进制）。
 
 ## 参考
 
