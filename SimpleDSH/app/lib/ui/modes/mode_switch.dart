@@ -13,7 +13,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../state/app_mode_state.dart';
-import '../../state/slim_mode_state.dart';
 import '../../state/ui_mode_state.dart';
 import '../common/app_sheet.dart';
 import '../common/sheet_title_bar.dart';
@@ -90,8 +89,8 @@ class ModeSheet extends ConsumerWidget {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     final startup = ref.watch(appModeProvider.select((s) => s.startup));
-    // 精简模式 leaves out the modes put away; a launch into one of them opens 工作.
-    final modes = ref.watch(slimModeProvider.select((s) => s.modes));
+    // 只剩「工作」一种模式：切换表就是它自己。
+    const modes = AppMode.values;
     String subtitle(AppMode mode) => switch (mode) {
       AppMode.work => l10n.modeWorkSubtitle,
     };
@@ -223,38 +222,10 @@ class _ModeLaunchState extends ConsumerState<ModeLaunch> {
     final mode = ref.watch(appModeProvider);
     final launched = ref.watch(modeLaunchedProvider);
     if (launched) return widget.child;
-    // 精简模式 too, so nothing put away shows for a frame.
-    final slim = ref.watch(slimModeProvider);
-    if (!mode.loaded || !slim.loaded) return const AppBackdrop(child: SizedBox.expand());
-    // A mode put away opens 工作 instead (the choice stays for when it is back).
-    final startup = slim.showsMode(mode.startup) ? mode.startup : AppMode.work;
-    if (startup == AppMode.work) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => ref.read(modeLaunchedProvider.notifier).mark());
-      return widget.child;
-    }
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || ref.read(modeLaunchedProvider)) return;
-      unawaited(
-        Navigator.of(context).push(
-          _InstantRoute<void>(
-            settings: RouteSettings(name: '$_modeRoutePrefix${startup.name}'),
-            builder: (_) => appModePage(startup),
-          ),
-        ),
-      );
-      ref.read(modeLaunchedProvider.notifier).mark();
-    });
-    return const AppBackdrop(child: SizedBox.expand());
+    if (!mode.loaded) return const AppBackdrop(child: SizedBox.expand());
+    // 只有「工作」一种模式，启动就是它自己，不进任何模式页。
+    WidgetsBinding.instance.addPostFrameCallback((_) => ref.read(modeLaunchedProvider.notifier).mark());
+    return widget.child;
   }
 }
 
-/// Appears at once (the launch), leaves like any page.
-class _InstantRoute<T> extends MaterialPageRoute<T> {
-  _InstantRoute({required super.builder, super.settings});
-
-  @override
-  Duration get transitionDuration => Duration.zero;
-
-  @override
-  Duration get reverseTransitionDuration => AppMotion.page;
-}

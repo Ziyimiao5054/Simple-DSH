@@ -1,8 +1,7 @@
-// 界面: 精简模式 (which parts of the app show), which home the app opens to
-// (原生 / 网页), the native start page, then everything about the
-// web app — opening it once, its phone layout, and the display and sending
-// preferences the official General settings keep on the host's engine (only
-// the web app reads them; they were 通用设置).
+// 界面: which home the app opens to (原生 / 网页), the native start page, then
+// everything about the web app — opening it once, its phone layout, and the
+// display and sending preferences the official General settings keep on the
+// host's engine (only the web app reads them; they were 通用设置).
 
 import 'dart:async';
 
@@ -11,15 +10,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
-import '../../state/app_mode_state.dart';
 import '../../state/engine_settings_state.dart';
 import '../../state/quick_panel_state.dart';
 import '../../state/settings_state.dart';
-import '../../state/slim_mode_state.dart';
 import '../../state/table_tint_state.dart';
 import '../../state/ui_mode_state.dart';
 import '../engine_settings/namespace_copy.dart';
-import '../modes/mode_switch.dart';
 import '../engine_settings/schema_form.dart';
 import '../shell/page_frame.dart';
 import '../shell/quick_panel.dart';
@@ -53,27 +49,9 @@ class InterfacePage extends ConsumerWidget {
     final tableTint = ref.watch(tableTintProvider);
     final engine = ref.watch(engineSettingsProvider).value;
     final quickPanel = ref.watch(quickPanelProvider);
-    final startup = ref.watch(appModeProvider.select((s) => s.startup));
-    final modes = ref.watch(slimModeProvider.select((s) => s.modes));
     return AppPage.list(
       title: l10n.hubSettingsInterface,
       children: [
-        // Nothing to choose with 伙伴 and 酒馆 both put away.
-        if (modes.length > 1)
-          SettingsSection(
-            title: l10n.modeSheetTitle,
-            children: [
-              SettingsOptionsTile<AppMode>(
-                key: const ValueKey('interface-startup-mode'),
-                title: l10n.modeStartup,
-                options: modes,
-                selected: modes.contains(startup) ? startup : AppMode.work,
-                // 工作 stands in for a mode put away: picking it makes it the choice.
-                labelOf: (m) => appModeShortLabel(l10n, m),
-                onChanged: (m) => unawaited(ref.read(appModeProvider.notifier).setStartup(m)),
-              ),
-            ],
-          ),
         SettingsSection(
           title: l10n.hubInterfaceHome,
           spot: Spots.uiMode,

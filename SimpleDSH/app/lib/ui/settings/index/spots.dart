@@ -835,13 +835,6 @@ abstract final class Spots {
     keywords: (l) => l.searchKwLaunchScreen,
   );
   // 界面.
-  static final slimMode = SettingSpot(
-    'slim-mode',
-    page: SettingsPageId.interface,
-    title: (l) => l.slimTitle,
-    keywords: (l) => l.searchKwSlimMode,
-    link: 'slim-mode',
-  );
   static final uiMode = SettingSpot(
     'ui-mode',
     page: SettingsPageId.interface,
@@ -1213,7 +1206,6 @@ final _rows = <SettingSpot>[
   Spots.tileStyle,
   Spots.appIcon,
   Spots.iconShortcut,
-  Spots.slimMode,
   Spots.uiMode,
   Spots.hardwareEnterSends,
   Spots.chatSuggestions,

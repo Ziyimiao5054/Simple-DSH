@@ -441,9 +441,6 @@ abstract final class AppIcons {
   /// 精简模式's 伙伴小屋 (the mode keeps [pet]).
   static const companionRoom = DshGlyphs.heart;
 
-  /// 精简模式: what is put away, swept aside.
-  static const slimMode = DshGlyphs.broom;
-
   /// 模式 › 酒馆 (role play).
   static const tavern = DshGlyphs.bookOpen;
   static const lorebook = DshGlyphs.globe;

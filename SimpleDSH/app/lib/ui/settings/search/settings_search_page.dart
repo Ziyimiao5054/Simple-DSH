@@ -131,14 +131,6 @@ class _SettingsSearchPageState extends ConsumerState<SettingsSearchPage> {
       unawaited(openSpot(context, spot, sessionId: session));
       return;
     }
-    // Put away by 精简模式: its switches, where it comes back.
-    bool putAway(SpotCondition? condition) => switch (condition) {
-      _ => false,
-    };
-    if (putAway(spot.condition) || (!spot.isEntry && putAway(SettingsIndex.page(spot.page).condition))) {
-      unawaited(openSpot(context, Spots.slimMode, sessionId: session));
-      return;
-    }
     // Not there right now: the page it would be on, which says why.
     final page = spot.isEntry ? SettingsIndex.page(spot.opens!).parent ?? SettingsPageId.hub : spot.page;
     unawaited(
