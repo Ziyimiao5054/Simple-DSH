@@ -161,20 +161,17 @@ class _Card extends StatelessWidget {
             ),
             const SizedBox(height: 2),
           ],
-          GlassSurface(
-            tier: GlassTier.card,
-            borderRadius: AppShape.radiusLg,
-            child: Material(
-              type: MaterialType.transparency,
-              clipBehavior: Clip.antiAlias,
-              shape: const RoundedSuperellipseBorder(borderRadius: AppShape.radiusLg),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisSize: MainAxisSize.min,
-                  children: children,
-                ),
+          // 平面卡片（照设置页）：不铺玻璃、不描边，只有一层不透明底色。
+          Material(
+            color: Theme.of(context).colorScheme.surface,
+            clipBehavior: Clip.antiAlias,
+            shape: const RoundedSuperellipseBorder(borderRadius: AppShape.radiusLg),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: children,
               ),
             ),
           ),
