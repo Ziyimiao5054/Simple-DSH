@@ -39,6 +39,12 @@ object GuestSetup {
         |- 已预装 node / npm / pnpm、python3 / pip、git；npm 和 pnpm 默认用国内镜像 registry.npmmirror.com。缺别的工具可以 `apt-get update && apt-get install -y <包名>`（需要联网）。
         |- 手机屏幕小：回复尽量简洁，代码块不要太宽；用用户使用的语言回答。
         |
+        |## 工具调用方式
+        |
+        |- 一次只调用一个工具：不要在同一轮里并行发出多条工具调用。一批里只要有一条失败，整轮会直接结束，用户看到“本轮出错了”。
+        |- 需要跑多条命令时，合并成一条 bash：用 `;`、`&&` 串起来，或者写成一段脚本，不要拆成多个调用。
+        |- 参数必须给全且成对：例如 `sandbox_permissions` 与 `justification` 要么都写、要么都不写，参数不合法这次调用会被直接拒掉。
+        |
         |## 出错时
         |
         |- 工具或命令报错后不要沉默，也不要卡在那里：先判断是否致命。
@@ -62,6 +68,12 @@ object GuestSetup {
         |- The default working directory is `/root/workspace`. {STORAGE_LINE}
         |- node / npm / pnpm, python3 / pip, and git are preinstalled; npm and pnpm use the Chinese mirror registry.npmmirror.com by default. If other tools are missing, you can use `apt-get update && apt-get install -y <package-name>` (requires network access).
         |- Phone screens are small: keep replies as concise as possible and avoid overly wide code blocks; reply in the language the user uses.
+        |
+        |## How to call tools
+        |
+        |- Call one tool at a time: never issue several tool calls in parallel within one turn. If any call in a batch fails, the whole turn ends and the user sees "本轮出错了".
+        |- To run several commands, join them into one bash call with `;` or `&&`, or write a short script, instead of splitting them across calls.
+        |- Give every argument in full and in pairs: for example `sandbox_permissions` and `justification` are either both present or both absent; an invalid argument rejects the call outright.
         |
         |## When something fails
         |
