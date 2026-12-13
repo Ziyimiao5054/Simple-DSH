@@ -1,4 +1,0 @@
-[submodule "third_party/FlClash"]
-	path = third_party/FlClash
-	url = git@github.com:chen08209/FlClash.git
-	branch = main
