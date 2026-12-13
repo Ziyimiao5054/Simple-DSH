@@ -25,7 +25,10 @@ jobs:
       run:
         working-directory: SimpleDSH
     env:
-      DSH_MAVEN_MIRRORS: "0" # 境外 runner 直接用官方 Maven 源
+      # Maven Central 对共享 runner 常返回 429，改走 settings.gradle.kts / build.gradle.kts 里的阿里云镜像。
+      DSH_MAVEN_MIRRORS: "1"
+      # 网络抖动时的兜底重试（429/超时）。
+      GRADLE_OPTS: "-Dorg.gradle.internal.repository.max.retries=5 -Dorg.gradle.internal.repository.initial.backoff=1000"
     steps:
       - uses: actions/checkout@v4
 
