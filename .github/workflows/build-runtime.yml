@@ -1,0 +1,66 @@
+# 只构建引擎运行时（rootfs + proot jniLibs），不出 APK。
+# 用途：DSH 引擎版本变化后，先在这里产出 runtime/out，再拉回本机用本地 keystore 签 release。
+# 本机没法跑 build-runtime.sh：它要求 x86_64 Linux（解 dpkg、改 ELF、按 GNU tar/xz 语义组包）。
+# 产物在本次运行的 Artifacts 里，解压后就是 runtime/out 的内容（arm64-v8a/ + manifest.json）。
+name: build-runtime
+
+on:
+  push:
+    branches: ['upgrade/**']
+  workflow_dispatch:
+    inputs:
+      abi:
+        description: "目标 ABI"
+        default: arm64-v8a
+        type: choice
+        options: [arm64-v8a, x86_64]
+
+permissions:
+  contents: read
+
+jobs:
+  runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: SimpleDSH
+    steps:
+      - uses: actions/checkout@v4
+
+      # 下载缓存（Ubuntu base / Node / Python / deb）。脚本每次都会校验 sha256，
+      # 所以陈旧缓存不会污染产物，只会省掉重复下载。
+      - name: 还原下载缓存
+        uses: actions/cache@v4
+        with:
+          path: SimpleDSH/runtime/.cache
+          key: runtime-cache-${{ hashFiles('SimpleDSH/runtime/build-runtime.sh') }}
+          restore-keys: runtime-cache-
+
+      # 失败时把最后 40 行写成注解：没有 token 也能在运行页和 API 里看到卡在哪一步。
+      - name: 构建运行时
+        run: |
+          set -o pipefail
+          if runtime/build-runtime.sh "${{ inputs.abi || 'arm64-v8a' }}" 2>&1 | tee /tmp/runtime.log; then
+            exit 0
+          fi
+          msg=$(tail -n 40 /tmp/runtime.log | sed ':a;N;$!ba;s/\n/%0A/g')
+          echo "::error::build-runtime failed:%0A$msg"
+          exit 1
+
+      - name: 产物清单
+        if: always()
+        run: |
+          find runtime/out -maxdepth 3 -printf '%y %10s %p\n' 2>/dev/null | head -40 || echo "runtime/out 不存在"
+          test -f runtime/out/manifest.json && python3 -c "import json;d=json.load(open('runtime/out/manifest.json'));print('runtimeVersion:',d['abis'][list(d['abis'])[0]]['runtimeVersion'])"
+
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: dsh-runtime-arm64-v8a
+          path: |
+            SimpleDSH/runtime/out/arm64-v8a
+            SimpleDSH/runtime/out/manifest.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
