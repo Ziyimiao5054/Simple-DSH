@@ -94,7 +94,10 @@ void main() {
     final xml = readRes('xml/shortcuts.xml');
     final entry = _source('shortcuts/EntryActivity.kt');
     final gradle = File('android/app/build.gradle.kts').readAsStringSync();
-    final applicationId = RegExp(r'applicationId = "([^"]+)"').firstMatch(gradle)!.group(1)!;
+    // `applicationId` may be a literal or the `baseApplicationId` val the fork
+    // declares so the side/run variants can append their own suffix.
+    final applicationId = RegExp(r'applicationId = "([^"]+)"').firstMatch(gradle)?.group(1) ??
+        RegExp(r'val baseApplicationId = "([^"]+)"').firstMatch(gradle)!.group(1)!;
   // 类名跟着 namespace 走，applicationId 只是安装包名。
   final namespace = RegExp(r'namespace = "([^"]+)"').firstMatch(gradle)!.group(1)!;
     final strings = readRes('values-zh/entry_strings.xml');
