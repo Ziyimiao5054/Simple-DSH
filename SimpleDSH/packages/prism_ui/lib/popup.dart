@@ -2489,10 +2489,10 @@ class _PopupMenuState extends State<PopupMenu>
     bool enabled,
   ) {
     final style = AppTextStyle.subheadline.of(context);
+    // 名称放不下时换行：模型名常常是「提供方 · 模型」，截断后同系列版本分不清。
     final label = EmojiText(
       item.label,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
+      maxLines: 2,
       style: style.copyWith(color: color),
     );
     final detail = item.detail;

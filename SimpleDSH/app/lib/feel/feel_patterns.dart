@@ -87,8 +87,14 @@ enum Haptic {
   /// A tool starts: one crisp click.
   toolStart([Beat(0, .45, .85)]),
 
-  /// A tool came back: a small crisp double.
-  toolDone([Beat(0, .30, .70), Beat(55, .42, .80)]),
+  /// A tool came back: one small crisp click (was a double; a tool is now felt once).
+  toolDone([Beat(0, .36, .76)]),
+
+  /// 开始思考：一下，比工具的轻。
+  think([Beat(0, .45, .80)]),
+
+  /// 正文开始输出：两下，最清楚的一次，和思考/工具区分开。
+  answerStart([Beat(0, .40, .70), Beat(90, .55, .85)]),
 
   /// A tool failed: one dull beat.
   toolFail([Beat(0, .55, .25)]),

@@ -127,6 +127,13 @@ String? _streamingText(ChatState s) => switch (s.items.lastOrNull) {
   _ => null,
 };
 
+/// 这一回合的触感阶段：(回合标识, 是否在思考, 是否已有正文)。
+(String, bool, bool) _turnPhase(ChatState s) => switch (s.items.lastOrNull) {
+  AssistantChatItem(streaming: true, :final id, :final reasoning, :final text) =>
+    (id, reasoning.trim().isNotEmpty, text.trim().isNotEmpty),
+  _ => ('', false, false),
+};
+
 /// The current turn's tools: how many have started, come back, and failed.
 (int, int, int) _toolBeats(ChatState s) {
   var started = 0;
@@ -239,6 +246,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
 
   /// The reply streaming in, as its pieces feel (声音与触感).
   final _texture = StreamTexture();
+
+  /// 本回合是否已经给过「开始思考」「正文开始」的触感（每回合各一次）。
+  bool _feltThink = false;
+  bool _feltAnswer = false;
 
   /// The composer as plugin controls and ui.json capsules see it.
   late final _nativeHost = _ChatComposerHost(this);
@@ -1816,10 +1827,22 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
       bool inFront() => ModalRoute.isCurrentOf(context) ?? true;
       // The reply coming in, felt while this page is the one in front: its words, its paragraphs
       // and code, its tools starting and coming back.
-      ref.listen(chatProvider(sessionId).select(_streamingText), (previous, next) {
-        if (next == null) return _texture.reset();
-        final beat = _texture.next(next);
-        if (beat != null && inFront()) Feel.stream(beat);
+      // 触感按阶段给：开始思考一下、每个工具各一下、正文开始两下。
+      // 正文不再逐段轻震——原来每个片段都震，既频繁又分不出阶段。
+      ref.listen(chatProvider(sessionId).select(_turnPhase), (previous, next) {
+        if (previous?.$1 != next.$1) {
+          _feltThink = false;
+          _feltAnswer = false;
+        }
+        if (!inFront()) return;
+        if (next.$2 && !_feltThink) {
+          _feltThink = true;
+          Feel.moment(Haptic.think);
+        }
+        if (next.$3 && !_feltAnswer) {
+          _feltAnswer = true;
+          Feel.moment(Haptic.answerStart);
+        }
       });
       ref.listen(chatProvider(sessionId).select(_toolBeats), (previous, next) {
         if (previous == null || !ref.read(chatProvider(sessionId)).running || !inFront()) return;

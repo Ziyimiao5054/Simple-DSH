@@ -91,7 +91,8 @@ List<prism.PopupMenuItem> modelMenuItems({
         prism.PopupMenuItem(
           label: manyProviders ? '${group.name} · ${model.name}' : model.name,
           // 卡片上那行灰字：说明或档位（"根据需求调整回答"、"4 Hydrogen"）。
-          subtitle: model.description,
+          // V4 Pro 的描述是目录里的宣传语，不作为能力标记显示。
+          subtitle: _isUnrankedPro(model) ? null : model.description,
           checked: model.provider == selection?.provider && model.id == selection?.model,
           onPressed: () {
             final keep = selection?.reasoningEffort;
