@@ -58,7 +58,20 @@ jobs:
 
       - name: 构建 runtime（仅首次，约 20–40 分钟）
         if: steps.rt.outputs.cache-hit != 'true'
-        run: runtime/build-runtime.sh arm64-v8a
+        run: |
+          set -o pipefail
+          if runtime/build-runtime.sh arm64-v8a 2>&1 | tee /tmp/runtime.log; then
+            exit 0
+          fi
+          msg=$(tail -n 30 /tmp/runtime.log | sed ':a;N;$!ba;s/\n/%0A/g')
+          echo "::error::build-runtime failed:%0A$msg"
+          exit 1
+
+      - name: runtime 产物清单
+        if: always()
+        run: |
+          echo "cache-hit=${{ steps.rt.outputs.cache-hit }}"
+          find runtime/out -maxdepth 4 -printf '%y %10s %p\n' 2>/dev/null | head -30 || echo "runtime/out 不存在"
 
       # 固定签名，才能覆盖安装上一次的测试包；没配 secret 时退回 debug 签名。
       - name: 写入签名配置
@@ -77,8 +90,16 @@ jobs:
 
       # --side：包名 ...dsh_app.test、名字 "DSH Go 测试"，与正式版并存，不覆盖现有 App。
       # --no-companion：不带需要单独授权的 companion 包，仓库里本来也没有。
+      # 失败时把最后 30 行输出写成注解，没有 token 也能在运行页和 API 里看到原因。
       - name: 打测试 APK
-        run: tooling/build-apk.sh -f "${{ inputs.flavor || 'arm64' }}" --side --no-companion
+        run: |
+          set -o pipefail
+          if tooling/build-apk.sh -f "${{ inputs.flavor || 'arm64' }}" --side --no-companion 2>&1 | tee /tmp/build.log; then
+            exit 0
+          fi
+          msg=$(tail -n 30 /tmp/build.log | sed ':a;N;$!ba;s/\n/%0A/g')
+          echo "::error::build-apk failed:%0A$msg"
+          exit 1
 
       # 打印证书指纹，和本机 keystore 对照，确认用的就是你的签名。
       - name: 校验签名
