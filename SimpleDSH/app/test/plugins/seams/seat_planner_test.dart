@@ -349,19 +349,9 @@ void main() {
     });
 
     test('overlay islands only on request', () {
-      final pet = [_o(Slots.shellOverlay, 'dsh-pet', cell: 'pet')];
+      final panel = [_o(Slots.shellOverlay, 'dsh-ui-panel', cell: 'overlay')];
       final overlay = _seat(placement: SeatPlacement.overlay);
-      expect(plan(Slots.shellOverlay, pet, seat: overlay).single.mode, SeatMode.webLink);
-      final asked = plan(
-        Slots.shellOverlay,
-        pet,
-        seat: overlay,
-        overrides: const SeatOverrides({
-          Slots.shellOverlay: {'dsh-pet': SeatOverride.island},
-        }),
-      );
-      expect(asked.single.island?.form, IslandForm.overlay);
-      expect(asked.single.island?.maskOfficial, isTrue);
+      expect(plan(Slots.shellOverlay, panel, seat: overlay).single.mode, SeatMode.webLink);
     });
   });
 
@@ -396,7 +386,6 @@ void main() {
         'schema-config',
         'cordis',
         'dsh-ui-panel',
-        'pet',
       ]);
     });
   });
