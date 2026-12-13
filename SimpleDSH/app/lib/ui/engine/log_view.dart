@@ -105,17 +105,22 @@ class TerminalCard extends StatelessWidget {
   final double? height;
   final String? emptyText;
 
-  /// The dark semantic colours of the current palette: the card is dark in
-  /// both themes, its neutrals follow the palette.
-  static DshColors colorsOf(BuildContext context) =>
-      DshColors.forAccent(Brightness.dark, DshSurfaces.of(context).accent);
+  /// The semantic colours of the current palette, following the app theme:
+  /// the card is dark on a dark theme and light on a light one.
+  static DshColors colorsOf(BuildContext context) => DshColors.forAccent(
+    Theme.of(context).brightness,
+    DshSurfaces.of(context).accent,
+  );
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = colorsOf(context);
-    final background = TerminalPalette.of(context).background;
     final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
+    final colors = colorsOf(context);
+    // 浅色主题下日志卡也跟着变浅：深色卡片放在白底页面上太突兀。
+    final background = dark ? TerminalPalette.of(context).background : theme.colorScheme.surface;
+    final hairline = dark ? Colors.white.withValues(alpha: 0.06) : theme.colorScheme.outlineVariant;
     final muted = colors.textTertiary;
     Widget action(IconData icon, String tooltip, VoidCallback? onPressed) => IconButton(
       tooltip: tooltip,
@@ -123,7 +128,9 @@ class TerminalCard extends StatelessWidget {
       style: IconButton.styleFrom(
         foregroundColor: colors.codeWellFg,
         disabledForegroundColor: colors.textDisabled,
-        highlightColor: Colors.white.withValues(alpha: 0.08),
+        highlightColor: dark
+            ? Colors.white.withValues(alpha: 0.08)
+            : theme.colorScheme.onSurface.withValues(alpha: 0.06),
       ),
       icon: Icon(icon, size: 18),
       onPressed: onPressed,
@@ -133,7 +140,7 @@ class TerminalCard extends StatelessWidget {
         color: background,
         shape: RoundedSuperellipseBorder(
           borderRadius: AppShape.radiusLg,
-          side: BorderSide(color: Colors.white.withValues(alpha: 0.06), width: 0.5),
+          side: BorderSide(color: hairline, width: 0.5),
         ),
       ),
       child: ClipRSuperellipse(
@@ -182,7 +189,7 @@ class TerminalCard extends StatelessWidget {
                   colors: [Color(0x00000000), Color(0xFF000000)],
                   stops: [0, 0.12],
                 ).createShader(rect),
-                child: LogView(lines: lines, emptyText: emptyText, terminal: true),
+                child: LogView(lines: lines, emptyText: emptyText, terminal: dark),
               ),
             ),
           ],
