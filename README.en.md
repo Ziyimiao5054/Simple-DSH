@@ -7,9 +7,8 @@
 <p align="center"><a href="README.md">简体中文</a> · <b>English</b></p>
 
 DeepSeek Harness on an Android phone. Flutter UI, the engine runs inside a PRoot
-Linux environment, one APK to install — or point it at an engine elsewhere.
+Linux environment, one APK to install.
 
-- Phones: arm64-v8a, tested on a Redmi K60 / HyperOS
 - Android 8.0 and up
 - Permissions: notifications, foreground service, file access; phone control
   also wants accessibility, and the privileged display wants Shizuku
@@ -29,9 +28,9 @@ Screenshots are not in yet; drop them into `docs/screenshots/` as `1-home.png`,
 
 ## What changed from dsh-go
 
-A standalone rewrite of [dsh-go](https://github.com/ccch1mneyyy/dsh-Go): the
-companion and social features and STT/TTS are gone, only agent work remains, and
-the UI and performance were redone.
+A standalone rewrite of [dsh-go](https://github.com/ccch1mneyyy/dsh-Go): companion,
+social and STT/TTS features are gone, only agent work remains, the original fake-glass
+pages are replaced with real liquid glass, and performance was redone.
 
 Removed: tavern, forum, community page, porch social, whale island, share codes,
 desk pet, update check, the iOS and HarmonyOS targets, and the golden-image
@@ -46,7 +45,9 @@ UI no longer exposes.
 Visuals follow [FlClash](https://github.com/chen08209/FlClash): liquid glass with a
 flat fallback, buttons that swell on press and stretch when dragged. Segmented
 switches can be dragged. Every enumerated setting opens as a menu from its
-current value; models are listed flat with the reasoning effort one level down.
+current value; models are listed flat with the reasoning effort one level down. The
+drawer no longer carries the "This phone · running" row, and the empty chat keeps the
+greeting from dsh-go.
 
 ## Features
 
@@ -98,7 +99,8 @@ under GPLv3 §13.
 
 ## Disclaimer
 
-A personal project, not affiliated with DeepSeek.
+A personal project, not affiliated with DeepSeek. DeepSeek, DeepSeek Harness and dsh-go
+belong to their respective owners.
 
 ---
 

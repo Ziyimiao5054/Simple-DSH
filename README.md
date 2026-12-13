@@ -7,12 +7,11 @@
 <p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
 
 把 DeepSeek Harness 装进 Android 手机。界面用 Flutter 写，引擎跑在 PRoot 里的
-Linux 上，装一个 APK 就能用；也可以连别的机器上的引擎。
+Linux 上，装一个 APK 就能使用。
 
-- 机型：arm64-v8a 的 Android 手机，真机验证过 Redmi K60 / HyperOS
 - 系统：Android 8.0 起
 - 权限：通知、前台服务、文件读写；手机操控另外要无障碍，虚拟屏要 Shizuku
-- 开始用之前需要一个模型 API Key，DeepSeek 或别的兼容渠道都行
+- 开始用之前需要一个模型 API Key，DeepSeek 或别的兼容提供商都行
 
 <table>
 <tr>
@@ -29,7 +28,7 @@ Linux 上，装一个 APK 就能用；也可以连别的机器上的引擎。
 ## 和 dsh-go 的区别
 
 从 [dsh-go](https://github.com/ccch1mneyyy/dsh-Go) 改出来的独立项目：去掉陪伴、社交和
-STT/TTS，只留 agent 能力，界面重写，性能重做。
+STT/TTS等对技术人群无用途的功能，只留 agent 能力，并且重写了原版的伪玻璃页面，改用真实液态玻璃渲染，性能重做。
 
 删掉的东西：
 
@@ -56,7 +55,7 @@ STT/TTS，只留 agent 能力，界面重写，性能重做。
 视觉照着 [FlClash](https://github.com/chen08209/FlClash) 做：液态玻璃、扁平回落、
 按钮按下放大和拖动拉伸。分段切换可以点也可以拖着换。所有枚举型设置都改成了从当前值
 上展开的菜单，模型直接平铺，思考等级收在二级。抽屉底部不再有「本机 · 运行中」那行，
-空对话页的问候语删了。
+空对话页的问候语改为dsh原版。
 
 ## 功能
 
@@ -113,8 +112,7 @@ bash tooling/build-apk.sh -f arm64 --no-companion
 
 ## 声明
 
-个人项目，和 DeepSeek 官方没有关系。DeepSeek、DeepSeek Harness 这些名字归各自所有者，
-这里只是用来说明软件的用途。
+个人项目，和 DeepSeek 官方无关联。DeepSeek、DeepSeek Harness、dsh-go这些名字归各自所有者。
 
 ---
 
