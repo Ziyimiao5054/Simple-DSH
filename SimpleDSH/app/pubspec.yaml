@@ -166,6 +166,7 @@ flutter:
     # The card's fallback cut-outs when the live shot is missing (whale_island_poster.dart).
     - assets/skills/dsh-go-ui/
     - assets/skills/dsh-go-plugin/
+    - assets/skills/dsh-go-visual/
     - assets/skills/dsh-go-guide/
     - assets/skills/dsh-go-support/
 
