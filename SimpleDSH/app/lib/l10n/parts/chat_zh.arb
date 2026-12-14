@@ -869,5 +869,7 @@
   "chatTimelineMsgUncertain": "待定事项",
   "chatTimelineMsgUserActions": "你可以做的事",
   "chatTimelineSpanDays": "{days} 天 {hours} 小时",
-  "chatTimelineSpanDaysOnly": "{days} 天"
+  "chatTimelineSpanDaysOnly": "{days} 天",
+  "chatHtmlPage": "网页",
+  "chatHtmlFixMessage": "网页「{title}」运行出错：\n{errors}\n请修复后重新给出完整的 HTML。"
 }

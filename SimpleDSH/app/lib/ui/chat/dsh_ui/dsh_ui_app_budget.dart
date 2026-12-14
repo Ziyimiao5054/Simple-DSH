@@ -79,6 +79,9 @@ class DshAppBudget extends ChangeNotifier {
 
   int get liveCount => _live.length;
 
+  /// 预算已就绪：上游用它在首个应用挂上前拦一次自动运行。
+  bool get ready => true;
+
   /// A place for one more app, closing others as [dshAppEvictions] says
   /// ([evict] false: only a free place). [onEvict] is called when this one is
   /// closed for another later. Null when there's no room.

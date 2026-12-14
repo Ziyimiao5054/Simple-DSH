@@ -1246,6 +1246,8 @@
   "chatTimelineMsgUserActions": "Things you can do",
   "chatTimelineSpanDays": "{days}d {hours}h",
   "chatTimelineSpanDaysOnly": "{days, plural, =1{1 day} other{{days} days}}",
+  "chatHtmlPage": "Web page",
+  "chatHtmlFixMessage": "The page “{title}” hit errors:\n{errors}\nPlease fix them and give the complete HTML again.",
   "commonCancel": "Cancel",
   "commonRetry": "Retry",
   "commonClose": "Close",

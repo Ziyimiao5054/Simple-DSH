@@ -70,6 +70,11 @@ jobs:
         working-directory: SimpleDSH/app
         run: flutter pub get
 
+      # 文案改了之后必须重新生成，否则构建用的是仓库里过期的 gen 文件。
+      - name: 生成 l10n
+        working-directory: SimpleDSH/app
+        run: flutter gen-l10n
+
       # release 包必须有 runtime/out/<abi>/ 下的 rootfs 与 proot .so，它不在仓库里。
       # 只在 runtime/ 或 DSH 版本变化时才需要重建：那时把 key 的后缀 +1。
       - name: 恢复 runtime 产物
