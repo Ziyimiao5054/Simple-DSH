@@ -1,7 +1,8 @@
-// DSH 0.3's Timeline (`@deepseek-ai/dsh-timeline`, experimental, off by
-// default): task trees in place of the todo list, and timed reports. The
-// session projection `timeline` carries the view; this reads it and measures
-// progress the way the plugin's own bar does (`src/tasks.ts` measureAll).
+// DSH 0.3's Timeline (`@deepseek-ai/dsh-timeline`, experimental; the App
+// turns it on for the local engine by default, see android's TimelineDefault):
+// task trees in place of the todo list, and timed reports. The session
+// projection `timeline` carries the view; this reads it and measures progress
+// the way the plugin's own bar does (`src/tasks.ts` measureAll).
 
 import 'dart:convert';
 import 'dart:math' show max;

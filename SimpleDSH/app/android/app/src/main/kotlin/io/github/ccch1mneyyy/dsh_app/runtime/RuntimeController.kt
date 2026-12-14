@@ -734,6 +734,13 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                     if (migrated.isNotEmpty()) {
                         log("[dsh-app] migrated deprecated DSH 0.3 config key(s): ${migrated.joinToString(", ")}", "system")
                     }
+                    // 时间线默认开：profile 里没有那一行就补上（见 TimelineDefault）。
+                    val timeline = TimelineDefault.ensure(installer.rootfs)
+                    when (timeline.reason) {
+                        "added" -> log("[dsh-app] timeline plugin enabled in the web profile", "system")
+                        "present" -> {}
+                        else -> log("[dsh-app] timeline plugin row not written: ${timeline.reason}", "system")
+                    }
                     bootProfile = try {
                         LastKnownGood.read(installer.rootfs)
                     } catch (_: Exception) {
