@@ -349,6 +349,9 @@ abstract final class AppIcons {
   /// 模型列表里的一个模型。
   static const modelItem = DshGlyphs.cpu;
   static const subagents = DshGlyphs.treeStructure;
+
+  /// 时间线（与子代理共用同一字形）。
+  static const timeline = DshGlyphs.treeStructure;
   static const workflow = DshGlyphs.flowArrow;
   static const todo = DshGlyphs.listChecks;
   static const goal = DshGlyphs.flag;
