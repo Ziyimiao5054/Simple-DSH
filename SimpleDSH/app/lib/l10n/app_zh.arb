@@ -2233,10 +2233,27 @@
   },
   "chatTimeline": "时间线",
   "chatTimelineSemantics": "时间线：{title}，完成 {percent}",
+  "@chatTimelineSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "chatTimelineTasks": "任务",
   "chatTimelineReports": "报告",
   "chatTimelineEmpty": "还没有任务树",
   "chatTimelineBlockedBy": "受阻：{reason}",
+  "@chatTimelineBlockedBy": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "chatTimelineUncertain": "还不确定的",
   "chatTimelineForYou": "需要你做的",
   "chatTimelineDone": "已完成",
@@ -2244,11 +2261,46 @@
   "chatTimelinePending": "待开始",
   "chatTimelineBlocked": "受阻",
   "chatTimelineReportMinutes": "{minutes} 分钟",
+  "@chatTimelineReportMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "chatTimelineReportHours": "{hours} 小时",
+  "@chatTimelineReportHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
   "chatTimelineNow": "正在做",
   "chatTimelineUpdated": "{when}更新",
+  "@chatTimelineUpdated": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "chatTimelineShare": "占上一级 {percent}",
+  "@chatTimelineShare": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "chatTimelineTaskCount": "{count} 项任务",
+  "@chatTimelineTaskCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "chatTimelineAsk": "待你处理",
   "chatTimelinePaused": "已暂停",
   "chatTimelinePause": "暂停",
@@ -2263,6 +2315,13 @@
   "chatTimelinePriorityNone": "无",
   "chatTimelineActions": "更多操作",
   "chatTimelineAbout": "关于「{title}」",
+  "@chatTimelineAbout": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "chatTimelineNoteHint": "想让 DSH 知道什么…",
   "chatTimelineNoteSend": "发送",
   "chatTimelineYou": "你",
@@ -2298,13 +2357,48 @@
   "chatTimelineChronicleDiscussions": "讨论",
   "chatTimelineChronicleEmpty": "这里还没有记录",
   "chatTimelineCalls": "{count} 次调用",
+  "@chatTimelineCalls": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "chatTimelineMoved": "推进 {count} 项任务",
+  "@chatTimelineMoved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "chatTimelineHiatus": "休止 {span}",
+  "@chatTimelineHiatus": {
+    "placeholders": {
+      "span": {
+        "type": "String"
+      }
+    }
+  },
   "chatTimelineShowMore": "展开其余 {count} 项",
+  "@chatTimelineShowMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "chatTimelineShowLess": "收起",
   "chatTimelineReadMore": "展开全文",
   "chatTimelineChildReports": "下级汇总",
   "chatTimelineInspectRollup": "查看下级汇总（{levels}）",
+  "@chatTimelineInspectRollup": {
+    "placeholders": {
+      "levels": {
+        "type": "String"
+      }
+    }
+  },
   "chatTimelineAwaitingReply": "等 DSH 回复",
   "chatTimelineOpenDetails": "详情",
   "chatTimelineHistory": "演进记录",
@@ -2324,22 +2418,77 @@
   "chatTimelineCoverage": "覆盖时段",
   "chatTimelineWorked": "工作时长",
   "chatTimelineWorkedFor": "工作 {span}",
+  "@chatTimelineWorkedFor": {
+    "placeholders": {
+      "span": {
+        "type": "String"
+      }
+    }
+  },
   "chatTimelineToolCalls": "工具调用",
   "chatTimelineCadence": "周期",
   "chatTimelineProgressLines": "进展",
   "chatTimelineWindowTasks": "这段时间推进的任务",
   "chatTimelineAllNotes": "全部 {count} 条讨论",
+  "@chatTimelineAllNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "chatTimelineReportError": "最近一份报告没写成：{error}",
+  "@chatTimelineReportError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "chatTimelineGone": "这一项已不在时间线里",
   "chatTimelineRenamed": "当时叫「{title}」",
+  "@chatTimelineRenamed": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "chatTimelineMsgReport": "报告",
   "chatTimelineMsgProgress": "进度",
   "chatTimelineMsgUncertain": "待定事项",
   "chatTimelineMsgUserActions": "你可以做的事",
   "chatTimelineSpanDays": "{days} 天 {hours} 小时",
+  "@chatTimelineSpanDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
   "chatTimelineSpanDaysOnly": "{days} 天",
+  "@chatTimelineSpanDaysOnly": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "chatHtmlPage": "网页",
   "chatHtmlFixMessage": "网页「{title}」运行出错：\n{errors}\n请修复后重新给出完整的 HTML。",
+  "@chatHtmlFixMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "errors": {
+        "type": "String"
+      }
+    }
+  },
   "commonCancel": "取消",
   "commonRetry": "重试",
   "commonClose": "关闭",
