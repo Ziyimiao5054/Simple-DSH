@@ -1,4 +1,5 @@
 # 改完代码 → 云端出一只测试 APK：仓库 Actions 页面点 "Run workflow"，或向 main 推送触发。
+# 打上 v 开头的 tag（v1.0.0）也走这条：同一个包会建成 GitHub Release，正式版。
 # 产物在本次运行的 Artifacts 里，手机浏览器直接下载安装。
 # 注意：工程在仓库的 SimpleDSH/ 子目录，下面所有命令都在该目录里执行。
 name: build-apk
@@ -13,9 +14,10 @@ on:
         options: [arm64, x64]
   push:
     branches: [main]
+    tags: ["v*"]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   apk:
@@ -152,3 +154,22 @@ jobs:
           name: dsh-release-apk
           path: SimpleDSH/app/build/app/outputs/flutter-apk/*.apk
           if-no-files-found: error
+
+      # tag 触发时顺手发 Release：同一只包按正式版命名，正文取 docs/changelog.md
+      # 里对应版本的一节（tooling/release_notes.py，找不到那一节就让这一步失败）。
+      - name: 发布正式版
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          version="${tag#v}"
+          apk=$(ls app/build/app/outputs/flutter-apk/*.apk | head -1)
+          asset="SimpleDSH-${version}-arm64.apk"
+          cp "$apk" "$asset"
+          python3 tooling/release_notes.py "$version" > release-notes.md
+          gh release create "$tag" "$asset#$asset" \
+            --title "SimpleDSH ${version}" \
+            --notes-file release-notes.md \
+            --latest

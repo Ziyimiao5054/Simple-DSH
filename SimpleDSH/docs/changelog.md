@@ -2,6 +2,64 @@
 
 每个版本先中文、后英文。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
+## 1.0.0 · 2026-12-15
+
+### 中文
+
+新增
+内置引擎升级到 DSH 0.3.0-rc.1
+时间线：输入框上方的任务进度条与面板（任务 / 时间脉络），可暂停、继续、调优先级、留言，默认打开
+动态取色：设置 › 主题 › 配色，强调色和页面底色跟随系统壁纸（Android 12 及以上）
+开启动态取色后，首页背景的几片 MD3E 形状（九瓣曲奇、两段圆弧、小四叶）
+对话里 HTML 小应用卡片同步上游 0.3 的渲染
+
+修复
+输入框模型名在「V4.1 Flash 高」和「Flash 高」之间来回跳的问题
+按钮按住拖动会吃掉点击的问题
+「自动允许」胶囊三秒后缩成两个勾的问题
+浅色模式下日志卡还是黑底的问题
+时间线总览卡背景不是纯色的问题
+模型目录重读时名字短暂退回模型 id 的问题
+
+优化
+大面板不再模糊：浅色纯白、深色纯黑，抽屉深色改黑
+发送键改成和「新对话」一样的蓝色底、白图标、发丝描边
+输入框上方的活动条只显示状态和计时
+分段切换只点、不再拖
+按压触感分阶段：开始思考 1 下、工具完成 1 下、答案开始 2 下
+模型菜单长名字换行显示，V4 Pro 去掉强度标记
+提示词改为一次只调一个工具，多条命令合并成一次调用
+遇到不致命错误继续做，致命错误停下告知
+去掉失败后自动重发三次的兜底
+
+### English
+
+Added
+Built-in engine upgraded to DSH 0.3.0-rc.1
+Timeline: the task progress bar above the composer and its sheet (Tasks / Chronicle), with pause, resume, priority and comments; on by default
+Dynamic color: Settings › Theme › Colors, accent and page tone follow the system wallpaper (Android 12 and up)
+MD3E shapes on the start page while dynamic color is on (nine-sided cookie, two arcs, small clover)
+HTML app cards in chat synced with upstream 0.3
+
+Fixed
+The composer's model name flipping between "V4.1 Flash 高" and "Flash 高"
+Held glass buttons swallowing taps
+The auto-approve chip shrinking to two check marks after three seconds
+The log card staying dark in light mode
+The timeline overview card using a gradient instead of a flat colour
+The model name falling back to the raw id while the catalog reloaded
+
+Improved
+Large sheets no longer blur: white in light, black in dark; the dark drawer is black
+The send key is blue like the New Chat pill, with a hairline
+The activity strip shows status and clock only
+Segmented controls tap only, no dragging
+Haptics in phases: one for thinking, one for tool completion, two for the answer start
+Long model names wrap in the model menu; V4 Pro loses its strength marker
+Prompt: one tool call at a time, commands merged into one call
+Non-fatal errors continue, fatal ones stop and tell the user
+The auto-resend-three-times fallback is gone
+
 ## 1.8.2 · 2026-12-11
 
 ### 中文
