@@ -104,6 +104,7 @@ class StripRiskChip extends StatefulWidget {
     required this.semanticsLabel,
     required this.onTap,
     this.closes = false,
+    this.persistLabel = false,
   });
 
   /// 「自动允许中 ×」: a tap switches auto-approve off.
@@ -115,6 +116,9 @@ class StripRiskChip extends StatefulWidget {
         semanticsLabel: context.l10n.chatAutoApproveCommands,
         onTap: onDisable,
         closes: true,
+        // 自动允许是安全提示：胶囊少的时候不该缩成只剩两个勾，
+        // 否则旁边那条状态胶囊会占走本就富余的宽度。
+        persistLabel: true,
       );
 
   /// 「⚠ 完全权限」: a tap opens the conversation's permissions.
@@ -139,6 +143,9 @@ class StripRiskChip extends StatefulWidget {
   /// Ends in ⓧ: the tap turns it off.
   final bool closes;
 
+  /// 一直显示文字，不按 [StripRiskChip.wordsFor] 收起。
+  final bool persistLabel;
+
   /// The activity strip's height.
   static const height = 36.0;
 
@@ -154,12 +161,13 @@ class StripRiskChip extends StatefulWidget {
 }
 
 class _StripRiskChipState extends State<StripRiskChip> {
-  late final Timer _timer;
+  Timer? _timer;
   bool _words = true;
 
   @override
   void initState() {
     super.initState();
+    if (widget.persistLabel) return;
     _timer = Timer(StripRiskChip.wordsFor, () {
       if (mounted) setState(() => _words = false);
     });
@@ -167,7 +175,7 @@ class _StripRiskChipState extends State<StripRiskChip> {
 
   @override
   void dispose() {
-    _timer.cancel();
+    _timer?.cancel();
     super.dispose();
   }
 
