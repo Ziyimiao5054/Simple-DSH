@@ -74,6 +74,7 @@ class AppearancePage extends ConsumerWidget {
           title: l10n.hubThemeLightDark,
           children: [SpotAnchor(spot: Spots.darkMode, child: const ThemeModePicker())],
         ),
+        SettingsSection(title: l10n.pluginsColors, children: [const DynamicColorTile()]),
         SettingsSection(
           title: l10n.pluginsFeatureIcons,
           children: [SpotAnchor(spot: Spots.tileStyle, child: const TileStylePicker())],
@@ -436,4 +437,34 @@ class AccentDot extends StatelessWidget {
   );
 }
 
-// ── 自定义 ───────────────────────────────────────────────────────────────
+// ── 动态取色 ─────────────────────────────────────────────────────────────
+
+/// 设置 › 主题 › 动态取色:强调色与页面底色跟随系统壁纸(Android 12 及以上)。
+///
+/// 读不到系统色调时(Android 12 之前、HarmonyOS、iOS,或通道没注册)开关置灰
+/// 并说明原因;已经打开过的仍然能关掉,免得换到不支持的机器上卡住。
+class DynamicColorTile extends ConsumerWidget {
+  const DynamicColorTile({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final palette = ref.watch(wallpaperPaletteProvider);
+    // 还在读原生色调时不报"不支持",只短暂没有副标题。
+    final supported = palette.value != null;
+    final value = ref.watch(settingsProvider.select((s) => s.dynamicColor));
+    return SettingsSwitchTile(
+      icon: AppIcons.theme,
+      spot: Spots.accent,
+      subtitle: supported
+          ? l10n.themeDynamicColorHint
+          : (palette.isLoading ? null : l10n.themeDynamicColorUnavailable),
+      value: value,
+      onChanged: supported || value
+          ? (next) => unawaited(
+              ThemeRevealHost.run(context, () => ref.read(settingsProvider.notifier).setDynamicColor(next)),
+            )
+          : null,
+    );
+  }
+}

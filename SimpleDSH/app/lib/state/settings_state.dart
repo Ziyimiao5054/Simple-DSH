@@ -15,6 +15,7 @@ class AppSettings {
   const AppSettings({
     this.apiKey = '',
     this.themeMode = ThemeMode.system,
+    this.dynamicColor = false,
     this.autoStartLocal = true,
     this.autoStartLocalExplicit = true,
     this.autoApproveCommands = false,
@@ -33,6 +34,10 @@ class AppSettings {
 
   final String apiKey;
   final ThemeMode themeMode;
+
+  /// 强调色与页面底色跟随系统壁纸(设置 › 主题 › 动态取色)。默认关。
+  /// 读色与配色推导在 `appearance_state.dart`。
+  final bool dynamicColor;
 
   /// Start the local DSH automatically when the app opens.
   final bool autoStartLocal;
@@ -90,6 +95,7 @@ class AppSettings {
   AppSettings copyWith({
     String? apiKey,
     ThemeMode? themeMode,
+    bool? dynamicColor,
     bool? autoStartLocal,
     bool? autoStartLocalExplicit,
     bool? autoApproveCommands,
@@ -107,6 +113,7 @@ class AppSettings {
   }) => AppSettings(
     apiKey: apiKey ?? this.apiKey,
     themeMode: themeMode ?? this.themeMode,
+    dynamicColor: dynamicColor ?? this.dynamicColor,
     autoStartLocal: autoStartLocal ?? this.autoStartLocal,
     autoStartLocalExplicit: autoStartLocalExplicit ?? this.autoStartLocalExplicit,
     autoApproveCommands: autoApproveCommands ?? this.autoApproveCommands,
@@ -135,6 +142,7 @@ List<(double, String)> get chatTextScales => [
 class SettingsController extends Notifier<AppSettings> {
   static const _apiKeyKey = 'deepseek_api_key';
   static const _themeKey = 'theme_mode';
+  static const _dynamicColorKey = 'appearance.dynamic_color';
   static const _autoStartKey = 'auto_start_local';
   static const _autoApproveKey = 'auto_approve_commands';
   static const _automaticDiagnosticsKey = 'automatic_diagnostics';
@@ -205,6 +213,7 @@ class SettingsController extends Notifier<AppSettings> {
         (m) => m.name == prefs?.getString(_themeKey),
         orElse: () => ThemeMode.system,
       ),
+      dynamicColor: prefs?.getBool(_dynamicColorKey) ?? false,
       autoStartLocal: prefs?.getBool(_autoStartKey) ?? ref.read(performanceDefaultsProvider).autoStartLocal,
       autoStartLocalExplicit: explicitAutoStart,
       autoApproveCommands: prefs?.getBool(_autoApproveKey) ?? false,
@@ -262,6 +271,13 @@ class SettingsController extends Notifier<AppSettings> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_themeKey, mode.name);
     state = state.copyWith(themeMode: mode);
+  }
+
+  /// 动态取色(设置 › 主题)。关掉就回到雾蓝。
+  Future<void> setDynamicColor(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_dynamicColorKey, value);
+    state = state.copyWith(dynamicColor: value);
   }
 
   Future<void> setAutoApproveCommands(bool value) async {

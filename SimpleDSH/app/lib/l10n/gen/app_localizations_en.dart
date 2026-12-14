@@ -13378,6 +13378,15 @@ class L10nEn extends L10n {
   String get pluginsColors => 'Colors';
 
   @override
+  String get themeDynamicColor => 'Dynamic color';
+
+  @override
+  String get themeDynamicColorHint => 'Accent and page tone follow your wallpaper';
+
+  @override
+  String get themeDynamicColorUnavailable => 'Needs Android 12 or later';
+
+  @override
   String get pluginsFeatureIcons => 'Feature icons';
 
   @override

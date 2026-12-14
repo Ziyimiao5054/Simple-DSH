@@ -7,6 +7,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import 'accent.dart';
+import 'oklch.dart';
+import 'surfaces.dart';
+
 /// 页面背景：深色一层近黑，浅色一层浅灰，都取 FlClash 的层级色。
 class AppBackdrop extends StatelessWidget {
   const AppBackdrop({super.key, required this.child, this.glow = true});
@@ -25,8 +29,40 @@ class AppBackdrop extends StatelessWidget {
   static const darkGray = Color(0xFF131315);
 
   /// 当前背景色。遮罩与整页底都用它。
-  static Color colorOf(BuildContext context) =>
-      Theme.of(context).brightness == Brightness.dark ? darkGray : lightGray;
+  ///
+  /// 开启动态取色时(设置 › 主题 › 动态取色)换成壁纸的色相:只动彩度、
+  /// 不动明度,所以层次与对比度和 FlClash 那两档灰完全一致。
+  static Color colorOf(BuildContext context) {
+    final theme = Theme.of(context);
+    return pageColor(theme.brightness, theme.extension<DshSurfaces>()?.accent);
+  }
+
+  /// 页面底色:给 [AppBackdrop.colorOf] 和 ThemeData 的
+  /// `scaffoldBackgroundColor` 用同一个答案。
+  static Color pageColor(Brightness brightness, AppAccent? accent) {
+    final flat = brightness == Brightness.dark ? darkGray : lightGray;
+    if (accent == null || accent.id != AppAccent.wallpaperId) return flat;
+    return tinted(flat, accent);
+  }
+
+  /// 底色的彩度:看得见壁纸的色相,仍然是一块安静的灰。
+  static const _lightTint = 0.04;
+  static const _darkTint = 0.03;
+
+  /// [flat] 换成 [accent] 色相、同明度的底色。壁纸本身发灰(彩度低)时只染
+  /// 一点点,但不会一点都不染。
+  static Color tinted(Color flat, AppAccent accent) {
+    final key = (flat.toARGB32(), accent);
+    final hit = _tinted[key];
+    if (hit != null) return hit;
+    final base = Oklch.fromColor(flat);
+    final strength = accent.tintChroma.clamp(0.45, 1.0).toDouble();
+    final out = Oklch(base.l, (base.l > 0.5 ? _lightTint : _darkTint) * strength, accent.tintHue).toColor();
+    if (_tinted.length > 8) _tinted.clear();
+    return _tinted[key] = out;
+  }
+
+  static final _tinted = <(int, AppAccent), Color>{};
 
   @override
   Widget build(BuildContext context) => ColoredBox(color: colorOf(context), child: child);

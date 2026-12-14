@@ -23495,6 +23495,24 @@ abstract class L10n {
   /// **'配色'**
   String get pluginsColors;
 
+  /// No description provided for @themeDynamicColor.
+  ///
+  /// In zh, this message translates to:
+  /// **'动态取色'**
+  String get themeDynamicColor;
+
+  /// No description provided for @themeDynamicColorHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'强调色与页面底色跟随系统壁纸'**
+  String get themeDynamicColorHint;
+
+  /// No description provided for @themeDynamicColorUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'需要 Android 12 及以上'**
+  String get themeDynamicColorUnavailable;
+
   /// No description provided for @pluginsFeatureIcons.
   ///
   /// In zh, this message translates to:

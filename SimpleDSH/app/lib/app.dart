@@ -119,6 +119,13 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
   @override
   void didChangePlatformBrightness() => setState(() {});
 
+  /// 回到前台重读一次系统壁纸色调:换了壁纸,动态取色要跟上。没开动态取色
+  /// 时没有人在监听那个 provider,重读等于空操作。
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) ref.invalidate(wallpaperPaletteProvider);
+  }
+
   void _themesFor(
     AppAccent accent,
     bool english,

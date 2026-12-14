@@ -12711,6 +12711,15 @@ class L10nZh extends L10n {
   String get pluginsColors => '配色';
 
   @override
+  String get themeDynamicColor => '动态取色';
+
+  @override
+  String get themeDynamicColorHint => '强调色与页面底色跟随系统壁纸';
+
+  @override
+  String get themeDynamicColorUnavailable => '需要 Android 12 及以上';
+
+  @override
   String get pluginsFeatureIcons => '功能图标';
 
   @override

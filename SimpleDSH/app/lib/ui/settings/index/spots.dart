@@ -805,7 +805,7 @@ abstract final class Spots {
   static final accent = SettingSpot(
     'accent',
     page: SettingsPageId.appearance,
-    title: (l) => l.pluginsColors,
+    title: (l) => l.themeDynamicColor,
     keywords: (l) => l.searchKwAccent,
     ohosKeywords: (l) => l.harmonyKwAccent,
   );

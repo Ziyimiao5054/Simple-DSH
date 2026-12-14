@@ -139,6 +139,8 @@ ThemeData _build(
   final transitions = PageTransitionsTheme(builders: {for (final platform in TargetPlatform.values) platform: pages});
 
   final isDark = scheme.brightness == Brightness.dark;
+  // 页面底色：FlClash 的两档灰，开启动态取色时是壁纸色相的同明度灰。
+  final pageFill = AppBackdrop.pageColor(scheme.brightness, accent);
   final hairline = scheme.outlineVariant;
   // 开关的圆钮:平时是一颗浅色钮。主色本身就近白(石墨的深色)时,开态轨道
   // 和浅色钮糊成一片,开态换成主色上的深墨钮,勾换回主色。
@@ -172,9 +174,10 @@ ThemeData _build(
     platform: themePlatformFor(Platform.operatingSystem),
     colorScheme: scheme,
     // 页面底色取 FlClash 的层级色：浅色 surfaceContainer、深色 surface。
-    // 纯白/纯黑上玻璃与卡片浮不起来，边缘光也没有底色可衬。
-    scaffoldBackgroundColor: isDark ? AppBackdrop.darkGray : AppBackdrop.lightGray,
-    canvasColor: isDark ? AppBackdrop.darkGray : AppBackdrop.lightGray,
+    // 纯白/纯黑上玻璃与卡片浮不起来，边缘光也没有底色可衬。开启动态取色
+    // 时换成壁纸色相的同明度灰（见 AppBackdrop.pageColor）。
+    scaffoldBackgroundColor: pageFill,
+    canvasColor: pageFill,
     textTheme: textTheme,
     extensions: [colors, surfaces, themeStyle],
     pageTransitionsTheme: transitions,
