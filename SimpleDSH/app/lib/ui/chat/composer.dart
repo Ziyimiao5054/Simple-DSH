@@ -963,7 +963,11 @@ class _SendButtonState extends State<_SendButton> {
     final outlinedKey = sendStyle == ThemeSendButtonStyle.outlined;
     final mic = widget.quiet;
     final active = enabled || widget.busy;
-    final bg = mic
+    // 发送键做成「新对话」那颗玻璃键的样子：白色玻璃面 + 发丝描边 + onSurface 图标。
+    final glassKey = active && !mic;
+    final bg = glassKey
+        ? colors.surface
+        : mic
         ? colors.onSurface.withValues(alpha: 0.06)
         : active
         ? (themeStyle.sendButton ??
@@ -973,7 +977,9 @@ class _SendButtonState extends State<_SendButton> {
                   ? colors.primaryContainer
                   : colors.primary))
         : colors.onSurface.withValues(alpha: 0.12);
-    final fg = mic
+    final fg = glassKey
+        ? colors.onSurface
+        : mic
         ? colors.onSurface
         : active
         ? (themeStyle.onSendButton ??
@@ -984,7 +990,9 @@ class _SendButtonState extends State<_SendButton> {
                   : colors.onPrimary))
         : colors.onSurface.withValues(alpha: 0.38);
     // The outline belongs to the filled state: the mic and the disabled key keep their own look.
-    final outline = outlinedKey && !inkMic && !mic && active
+    final outline = glassKey
+        ? BorderSide(color: colors.outlineVariant, width: 1)
+        : outlinedKey && !inkMic && !mic && active
         ? BorderSide(color: colors.primary, width: 1.5)
         : BorderSide.none;
     final keyShape = themeStyle.keyShape;
@@ -1021,7 +1029,7 @@ class _SendButtonState extends State<_SendButton> {
                     color: bg,
                     shape: keyShape.copyWith(side: outline),
                   )
-                : outlinedKey
+                : outlinedKey || glassKey
                 ? BoxDecoration(color: bg, shape: BoxShape.circle, border: Border.fromBorderSide(outline))
                 : BoxDecoration(color: bg, shape: BoxShape.circle),
             child: AnimatedSwitcher(
