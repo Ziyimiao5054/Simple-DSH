@@ -93,6 +93,7 @@ import 'composer.dart';
 import 'composer_toast.dart';
 import 'dock/chat_dock.dart';
 import 'dock/dock_stack.dart';
+import 'dock/timeline_bar.dart';
 import 'empty_state.dart';
 import 'new_chat_options.dart';
 import 'media/generate_mode.dart';
@@ -2408,6 +2409,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                                       cards: [
                                         if (sessionId != null) ...[
                                           TodoDockSlot(sessionId: sessionId),
+                                          // DSH 0.3 的时间线：插件开启时才有数据，关闭时整条不显示。
+                                          TimelineDockSlot(sessionId: sessionId),
                                           GoalDockSlot(sessionId: sessionId),
                                           ActivityStripSlot(
                                             sessionId: sessionId,

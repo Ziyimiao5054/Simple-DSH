@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'connection_state.dart';
 import 'session_control_stream.dart';
+import 'timeline_state.dart';
 
 /// The session's goal (`goal` projection of dsh-goal), when one is set.
 class SessionGoal {
@@ -47,7 +48,13 @@ class SessionGoal {
 /// Session-level state for the 对话详情 page, from DSH projections:
 /// `goal`, `plan` (plan mode) and `todos`.
 class SessionPanels {
-  const SessionPanels({this.goal, this.planActive = false, this.planPending = false, this.todos});
+  const SessionPanels({
+    this.goal,
+    this.planActive = false,
+    this.planPending = false,
+    this.todos,
+    this.timeline,
+  });
 
   static const empty = SessionPanels();
 
@@ -59,6 +66,7 @@ class SessionPanels {
       planActive: plan is Map && plan['active'] == true,
       planPending: plan is Map && plan['pending'] == true,
       todos: todos is List ? todos.map(TodoItem.fromJson).toList(growable: false) : null,
+      timeline: TimelineView.fromJson(values['timeline']),
     );
   }
 
@@ -68,6 +76,9 @@ class SessionPanels {
 
   /// Null when the projection has no todo list (the chat log may still).
   final List<TodoItem>? todos;
+
+  /// DSH 0.3 的时间线视图；插件关闭或旧主机时为 null。
+  final TimelineView? timeline;
 }
 
 /// Live [SessionPanels]: seeded from `session/projections`, then kept current
@@ -84,7 +95,7 @@ class SessionPanelsController extends Notifier<SessionPanels> {
   int _seedTicket = 0;
   bool _hasControlCut = false;
 
-  static const _keys = {'goal', 'plan', 'todos'};
+  static const _keys = {'goal', 'plan', 'todos', 'timeline'};
 
   @override
   SessionPanels build() {
