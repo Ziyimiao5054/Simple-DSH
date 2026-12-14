@@ -525,11 +525,6 @@ class ChatController extends Notifier<ChatState> {
   Future<bool>? _resyncFuture;
   Object? _resyncOwner;
   bool _autoApprove = false;
-
-  /// 本轮失败后自动续发的次数：最多 3 次，成功的回合把它清零。
-  /// 引擎在工具批次层判死时整轮就结束了，模型收不到任何东西；
-  /// 这里替用户再按一次「继续」，把错误原文交给模型自己判断死活。
-  int _autoResumes = 0;
   Set<String> _autoAnswered = const {};
   HostRef? _approvalHost;
   Object _approvalScope = Object();
@@ -1029,11 +1024,6 @@ class ChatController extends Notifier<ChatState> {
   }
 
   void _settleClaims(TurnEndedEvent end) {
-    if (end.reason.kind == 'completed' || end.reason.kind == 'max-tokens') {
-      _autoResumes = 0;
-    } else if (end.reason.kind == 'error') {
-      _scheduleAutoResume(end.reason);
-    }
     final recover = const {'error', 'aborted', 'interrupted'}.contains(end.reason.kind);
     final inbox = _inboxIds();
     final settled = <String>{};
@@ -1050,61 +1040,6 @@ class ChatController extends Notifier<ChatState> {
     } else {
       _withdrawn.addAll(settled);
     }
-  }
-
-  /// 这些错误续发也没用（凭据、额度、上下文、引擎版本），只会白烧额度。
-  static const _fatalResumeCodes = {
-    'AUTH',
-    'INVALID_CREDENTIAL',
-    'QUOTA',
-    'ACCOUNT_QUOTA',
-    'RATE_LIMIT',
-    'CONTEXT_WINDOW_EXCEEDED',
-    'CLIENT_UPGRADE_REQUIRED',
-    'MODEL_UNSUPPORTED',
-    'UNSUPPORTED_REASONING_EFFORT',
-    'SIWC_SIGN_IN_REQUIRED',
-  };
-
-  static const _autoResumeLimit = 3;
-
-  /// 一轮以 error 结束时，替用户续发一句「不致命就继续，致命就停下」。
-  void _scheduleAutoResume(TurnEndReason reason) {
-    if (_autoResumes >= _autoResumeLimit) return;
-    final error = reason.error;
-    final code = error?.code;
-    if (code != null && _fatalResumeCodes.contains(code)) return;
-    _autoResumes++;
-    final detail = [code, error?.message]
-        .whereType<String>()
-        .map((part) => part.trim())
-        .where((part) => part.isNotEmpty)
-        .join(' · ');
-    unawaited(_sendAutoResume(detail));
-  }
-
-  Future<void> _sendAutoResume(String detail) async {
-    final client = _client;
-    if (client == null) return;
-    final where = detail.isEmpty ? '' : '（$detail）';
-    final text =
-        '上一轮因为工具错误中断$where。如果这个错误不致命，请继续完成原任务；'
-        '如果致命，请停止本轮并告诉我卡在哪。';
-    try {
-      await client.prompt(sessionId, text, requestId: _autoResumeRequestId());
-    } catch (_) {
-      // 续发本身失败就不再重试：同一个错误再撞一次没有意义。
-    }
-  }
-
-  static String _autoResumeRequestId() {
-    final random = Random.secure();
-    final bytes = List<int>.generate(16, (_) => random.nextInt(256));
-    bytes[6] = (bytes[6] & 0x0f) | 0x40;
-    bytes[8] = (bytes[8] & 0x3f) | 0x80;
-    final hex = bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
-    return '${hex.substring(0, 8)}-${hex.substring(8, 12)}-${hex.substring(12, 16)}-'
-        '${hex.substring(16, 20)}-${hex.substring(20)}';
   }
 
   /// Estimates [ChatState.clockSkew] from live durable events: arrival time
