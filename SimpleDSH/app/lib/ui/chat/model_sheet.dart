@@ -53,9 +53,31 @@ String shortModelName(String raw) {
 }
 
 /// 胶囊上的模型短名;没有选择时是「选择模型」。
+///
+/// 名字不能跟着目录的刷新跳：`currentModelCatalogProvider` 在每次重读时都会
+/// 短暂为 null，这时若退回模型 id（官方的 `deepseek-flash` →「Flash」），胶囊
+/// 就会在「V4.1 Flash」和「Flash」之间来回变。同一条路由见过名字之后就一直用它。
 String modelShortName(ModelSelection? selection, ModelCatalog? catalog) {
   if (selection == null) return appL10n.viewModelSelect;
-  return shortModelName(findModel(catalog, selection)?.name ?? selection.model);
+  final key = (selection.provider, selection.model);
+  final known = findModel(catalog, selection) ?? _sameModelId(catalog, selection.model);
+  if (known != null) {
+    if (_modelNames.length > 64) _modelNames.clear();
+    return _modelNames[key] = shortModelName(known.name);
+  }
+  return _modelNames[key] ?? shortModelName(selection.model);
+}
+
+/// 每条路由（provider + 模型 id）最近一次见到的短名。
+final _modelNames = <(String, String), String>{};
+
+/// 同一条模型 id 在别的 provider 下的条目：目录换了 provider 名，或选择来自
+/// 另一台主机时，名字仍然认得出来。
+ModelInfo? _sameModelId(ModelCatalog? catalog, String id) {
+  for (final model in catalog?.models ?? const <ModelInfo>[]) {
+    if (model.id == id) return model;
+  }
+  return null;
 }
 
 /// 思考深度的中文名。协议词(off/low/high/max)不直接给人看。

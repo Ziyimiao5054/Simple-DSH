@@ -89,6 +89,9 @@ final accentProvider = Provider<AppAccent>((ref) {
   return AppAccent.derive(wallpaper.accent, id: AppAccent.wallpaperId);
 });
 
+/// 首页背景那几片 MD3E 形状：动态取色打开着（配色来自壁纸）才有。
+final md3eBackdropProvider = Provider<bool>((ref) => ref.watch(accentProvider).id == AppAccent.wallpaperId);
+
 /// 写一次通知小图标的颜色（原生侧读它）。配色变了就重写。
 final notifyAccentSyncProvider = Provider<void>((ref) {
   unawaited(_publish(ref.watch(accentProvider).seed.toARGB32()));

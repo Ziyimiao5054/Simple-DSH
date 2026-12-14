@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../links/app_links.dart';
 import '../../state/adaptive_layout_state.dart';
 import '../../state/android_features.dart';
+import '../../state/appearance_state.dart' show md3eBackdropProvider;
 import '../../state/drawer_view_state.dart' show drawerSelectionProvider;
 import '../../state/quick_panel_state.dart';
 import '../../state/sessions_state.dart' show currentSessionProvider;
@@ -33,6 +34,7 @@ import '../session/session_detail_page.dart';
 import '../settings/search/settings_search_page.dart';
 import '../settings/settings_screen.dart';
 import '../theme/backdrop.dart';
+import '../theme/md3e_ornament.dart';
 import '../theme/theme.dart';
 import '../web/dsh_web_launcher.dart';
 import 'adaptive/adaptive_layout.dart';
@@ -330,6 +332,9 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
                   body: Stack(
                     fit: StackFit.expand,
                     children: [
+                      // 动态取色打开时，首页（还没进对话）底色上铺几片 MD3E 形状。
+                      if (sessionId == null && ref.watch(md3eBackdropProvider))
+                        const Positioned.fill(child: Md3eOrnament()),
                       // Notifications: routes taps, raises the in-app banner (draws nothing here).
                       ChatAlertHost(onReveal: _revealChat),
                       // Background running cut off by the phone, or on HarmonyOS suspended with the app:
