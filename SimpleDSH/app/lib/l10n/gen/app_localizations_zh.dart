@@ -1038,7 +1038,7 @@ class L10nZh extends L10n {
   String get activityCompacting => '压缩上下文';
 
   @override
-  String get activityVerbRun => '跑';
+  String get activityVerbRun => '运行中';
 
   @override
   String get activityVerbWrite => '写';

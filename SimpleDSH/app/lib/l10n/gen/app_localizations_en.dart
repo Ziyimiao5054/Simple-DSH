@@ -1044,7 +1044,7 @@ class L10nEn extends L10n {
   String get activityCompacting => 'Compacting context';
 
   @override
-  String get activityVerbRun => 'Run';
+  String get activityVerbRun => 'Running';
 
   @override
   String get activityVerbWrite => 'Write';

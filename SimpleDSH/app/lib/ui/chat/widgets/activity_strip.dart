@@ -40,16 +40,11 @@ class ActivityStripSlot extends ConsumerStatefulWidget {
     required this.sessionId,
     this.onTap,
     this.todoProgress = true,
-    this.autoApprove = false,
-    this.onDisableAutoApprove,
   });
 
   final String sessionId;
   final VoidCallback? onTap;
 
-  /// 自动允许中：胶囊里显示可点的提示，代替原来那句趣味文案。
-  final bool autoApprove;
-  final VoidCallback? onDisableAutoApprove;
 
   /// See [ActivityStrip.todoProgress].
   final bool todoProgress;
@@ -142,8 +137,6 @@ class _ActivityStripSlotState extends ConsumerState<ActivityStripSlot> with Sing
               todoProgress: widget.todoProgress,
               whale: true,
               operatingSystem: operatingSystem,
-              autoApprove: widget.autoApprove,
-              onDisableAutoApprove: widget.onDisableAutoApprove,
             ),
           ),
         );
@@ -162,16 +155,12 @@ class ActivityStrip extends StatefulWidget {
     this.whaleColor,
     this.todoProgress = true,
     this.whale = true,
-    this.operatingSystem,
-    this.autoApprove = false,
-    this.onDisableAutoApprove,
+    this.operatingSystem
   });
 
   final RunActivity activity;
 
   /// 自动允许中:标题旁展开一枚可关闭的提示(原来那里放趣味文案)。
-  final bool autoApprove;
-  final VoidCallback? onDisableAutoApprove;
 
   /// 鲸尾档位:0 等你,1–4 见 [SpeedGauge](见 [WhaleTail])。
   final int speedLevel;
@@ -278,8 +267,6 @@ class _ActivityStripState extends State<ActivityStrip> {
                         elapsed: elapsed,
                         stats: _statsTimer == null ? null : _stats(a, widget.tokensPerSecond?.call() ?? 0),
                         operatingSystem: widget.operatingSystem,
-                        autoApprove: widget.autoApprove,
-                        onDisableAutoApprove: widget.onDisableAutoApprove,
                       ),
                     ),
                   ),
@@ -317,16 +304,12 @@ class _Line extends StatelessWidget {
     required this.elapsed,
     this.stats,
     this.operatingSystem,
-    this.autoApprove = false,
-    this.onDisableAutoApprove,
   });
 
   final RunActivity activity;
   final Duration? elapsed;
   final String? stats;
   final String? operatingSystem;
-  final bool autoApprove;
-  final VoidCallback? onDisableAutoApprove;
 
   // Leave the transition unkeyed so AnimatedSwitcher assigns each fade its own key.
   // The same activity can return while an older copy is still fading out.
@@ -348,14 +331,11 @@ class _Line extends StatelessWidget {
     );
 
     // 只留「状态 + 用时」：工具目标、叙事自述、彩蛋文案全部去掉。
-    // 空出来的宽度交给自动允许提示；长按看统计时那一行仍占这里。
+    // 自动允许提示是活动条旁边独立的胶囊，不占这条；长按看统计时占中段。
     return Row(
       children: [
         TextShimmer(a.title, style: titleStyle, active: !a.waiting),
-        if (autoApprove) ...[
-          const SizedBox(width: 8),
-          Expanded(child: _AutoApproveBadge(onDisable: onDisableAutoApprove)),
-        ] else if (stats != null) ...[
+        if (stats != null) ...[
           const SizedBox(width: 6),
           Expanded(
             child: Text(
@@ -369,52 +349,6 @@ class _Line extends StatelessWidget {
           const Spacer(),
         if (elapsed != null) ...[const SizedBox(width: 8), Text(formatClock(elapsed!), style: clockStyle)],
       ],
-    );
-  }
-}
-
-/// 自动允许中的展开提示：警示色底 + 玻璃描边，点一下关闭。
-class _AutoApproveBadge extends StatelessWidget {
-  const _AutoApproveBadge({required this.onDisable});
-
-  final VoidCallback? onDisable;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final dsh = DshColors.of(context);
-    final fg = dsh.onWarningContainer;
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: Material(
-        color: Color.alphaBlend(dsh.warningContainer.withValues(alpha: 0.94), theme.colorScheme.surface),
-        shape: StadiumBorder(side: BorderSide(color: theme.colorScheme.outlineVariant, width: 1)),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onDisable,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(8, 3, 8, 3),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(AppIcons.autoApprove, size: 13, color: fg),
-                const SizedBox(width: 5),
-                Flexible(
-                  child: Text(
-                    l10n.chatAutoApproving,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.labelSmall?.copyWith(color: fg, height: 1.2),
-                  ),
-                ),
-                const SizedBox(width: 5),
-                Icon(AppIcons.close, size: 11, color: fg),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

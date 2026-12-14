@@ -2414,11 +2414,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                                             onTap: () => _openRunningTrajectory(sessionId),
                                             // The todo bar shows it, unless it is folded behind the strip.
                                             todoProgress: ref.watch(dockFoldedProvider),
-                                            // 自动允许中：提示搬进这条胶囊里（原来那里放趣味文案）。
-                                            autoApprove: chat?.autoApprove ?? false,
-                                            onDisableAutoApprove: () => ref
-                                                .read(chatProvider(sessionId).notifier)
-                                                .setAutoApprove(false),
                                           ),
                                         ],
                                         // It gives the activity strip its place while a reply generates.
@@ -2641,8 +2636,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
 
   /// 「自动允许中」/「完全权限」 beside the activity strip while a reply generates.
   Widget? _stripRisk(String sessionId, {required bool autoApprove}) {
-    // 自动允许中的提示现在展开在活动条里，这里不再重复画一枚。
-    if (autoApprove) return null;
+    if (autoApprove) {
+      return StripRiskChip.autoApprove(
+        context,
+        onDisable: () => ref.read(chatProvider(sessionId).notifier).setAutoApprove(false),
+      );
+    }
     final risky = ref.watch(sessionModesProvider(sessionId).select((m) => m.risky ? m.preset : null));
     if (risky == null) return null;
     return StripRiskChip.permission(
