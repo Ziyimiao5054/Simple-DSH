@@ -966,7 +966,7 @@ class _SendButtonState extends State<_SendButton> {
     // 发送键做成「新对话」那颗玻璃键的样子：白色玻璃面 + 发丝描边 + onSurface 图标。
     final glassKey = active && !mic;
     final bg = glassKey
-        ? colors.surface
+        ? colors.primary
         : mic
         ? colors.onSurface.withValues(alpha: 0.06)
         : active
@@ -978,7 +978,7 @@ class _SendButtonState extends State<_SendButton> {
                   : colors.primary))
         : colors.onSurface.withValues(alpha: 0.12);
     final fg = glassKey
-        ? colors.onSurface
+        ? colors.onPrimary
         : mic
         ? colors.onSurface
         : active
@@ -991,7 +991,7 @@ class _SendButtonState extends State<_SendButton> {
         : colors.onSurface.withValues(alpha: 0.38);
     // The outline belongs to the filled state: the mic and the disabled key keep their own look.
     final outline = glassKey
-        ? BorderSide(color: colors.outlineVariant, width: 1)
+        ? BorderSide(color: colors.onPrimary.withValues(alpha: 0.30), width: 1)
         : outlinedKey && !inkMic && !mic && active
         ? BorderSide(color: colors.primary, width: 1.5)
         : BorderSide.none;
