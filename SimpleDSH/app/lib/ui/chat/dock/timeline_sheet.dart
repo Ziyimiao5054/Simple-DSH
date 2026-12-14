@@ -52,6 +52,11 @@ const _indent = 22.0;
 const _glyphY = 19.0;
 const _glyphX = 13.0;
 
+/// 概览那张大卡的底色：纯色，不跟主题的蓝调。面板本身是纯黑 / 纯白，深色一块
+/// 中性灰、浅色纯白，卡片就靠这层灰（浅色时靠发丝描边）浮出来。
+const _heroLight = Color(0xFFFFFFFF);
+const _heroDark = Color(0xFF1F1F1F);
+
 String _ago(int millis) => millis <= 0 ? '' : _forumAgo(DateTime.fromMillisecondsSinceEpoch(millis));
 
 String _count(double value) => value == value.roundToDouble() ? '${value.round()}' : value.toStringAsFixed(1);
@@ -422,7 +427,6 @@ class _OverviewState extends State<_Overview> {
         if (task.status == 'blocked') task,
     ];
     final updated = _ago(tree.updatedAt);
-    final accent = finished ? dsh.success : colors.primary;
     final factsOpen = widget.memory.overview.contains('facts');
     final notesOpen = widget.memory.overview.contains('notes');
     final duration = AppMotion.of(context, AppMotion.standard);
@@ -483,9 +487,11 @@ class _OverviewState extends State<_Overview> {
           text: (s) => s,
         ),
     ];
+    // 纯色底：深色一块中性灰，浅色纯白。面板本身是纯黑 / 纯白，卡片不加光晕、
+    // 不做渐变，就是一张平的纸（浅色时靠那圈发丝描边浮出来）。
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: colors.surfaceContainerLow,
+        color: theme.brightness == Brightness.dark ? _heroDark : _heroLight,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(color: colors.outlineVariant.withValues(alpha: 0.45), width: 0.6),
       ),
@@ -493,22 +499,6 @@ class _OverviewState extends State<_Overview> {
         borderRadius: BorderRadius.circular(22),
         child: Stack(
           children: [
-            // The glow behind the ring: one soft wash of the accent, no more.
-            Positioned(
-              left: -60,
-              top: -70,
-              child: IgnorePointer(
-                child: AnimatedContainer(
-                  duration: AppMotion.of(context, AppMotion.slow),
-                  width: 230,
-                  height: 230,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: RadialGradient(colors: [accent.withValues(alpha: 0.14), accent.withValues(alpha: 0)]),
-                  ),
-                ),
-              ),
-            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
               child: Column(
