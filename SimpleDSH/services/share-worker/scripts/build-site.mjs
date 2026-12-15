@@ -29,7 +29,7 @@ const source = resolve(process.env.SITE_BUILD ?? join(repo, 'site/build/share'))
 const home = join(repo, 'site/home/dist');
 const out = join(worker, 'public');
 
-const LANDING = ['index.html', 'share.js', 'viewer.js', 'viewer.css', 'favicon.svg', 'apple-touch-icon.png'];
+const LANDING = ['index.html', 'share.js', 'viewer.js', 'viewer.css', 'favicon.svg'];
 
 function fail(message) {
   console.error(`build-site: ${message}`);

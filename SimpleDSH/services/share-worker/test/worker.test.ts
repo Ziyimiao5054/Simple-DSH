@@ -454,8 +454,6 @@ describe('home page', () => {
   it('serves its files at their own paths with types and a cache header', async () => {
     const ctx = makeEnv();
     for (const [path, type] of [
-      ['/assets/features/01-local-engine.webp', 'image/webp'],
-      ['/assets/author/download-qr-chimneys.png', 'image/png'],
       ['/assets/dsh-go.svg', 'image/svg+xml'],
       ['/app.js', 'text/javascript'],
       ['/site-config.js', 'text/javascript'],
@@ -488,7 +486,7 @@ describe('home page', () => {
     expect(page).toContain('href="https://tui.chimneys.ai/"');
     expect(page).toContain('href="https://github.com/ccch1mneyyy/dsh-TUI"');
     const images = [...site('site-config.js').matchAll(/(?:avatar|qrImage):\s*"([^"]+)"/g)].map((m) => m[1]!);
-    expect(images).toEqual(['assets/dsh-go.svg', 'assets/author/download-qr-chimneys.png']);
+    expect(images).toEqual(['assets/dsh-go.svg']);
     const ctx = makeEnv();
     for (const ref of new Set([...refs, ...images])) {
       expect((await serve(get('/' + ref), ctx.env)).status, ref).toBe(200);
@@ -500,7 +498,7 @@ describe('home page', () => {
     const lines = (await (await serve(get('/robots.txt'), ctx.env)).text()).trim().split('\n');
     expect(lines.slice(0, 2)).toEqual(['User-agent: *', 'Allow: /$']);
     expect(lines).toContain('Allow: /app.js$');
-    expect(lines).toContain('Allow: /assets/features/01-local-engine.webp$');
+    expect(lines).toContain('Allow: /assets/dsh-go.svg$');
     expect(lines.at(-1)).toBe('Disallow: /');
     expect(lines.filter((l) => /^Allow: \/(?:share|c|beta|download|api|home)\b/.test(l))).toEqual([]);
   });

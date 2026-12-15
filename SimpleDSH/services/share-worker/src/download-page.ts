@@ -140,7 +140,7 @@ export function escapeHtml(s: string): string {
   return s.replace(/[&<>"']/g, (c) => ESCAPES[c]!);
 }
 
-const ICON = '<img class="icon" src="/share/apple-touch-icon.png" alt="" width="80" height="80">';
+const ICON = '<img class="icon" src="/share/favicon.svg" alt="" width="80" height="80">';
 
 const DOWN =
   '<svg class="down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v10.5m0 0-4.25-4.25M12 15l4.25-4.25M5.5 19.5h13" ' +
@@ -277,7 +277,6 @@ function page(lang: Lang, mode: Mode, body: string, options: { script?: boolean;
 <meta name="format-detection" content="telephone=no">
 <title>${t.title[mode]}</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/share/apple-touch-icon.png">
 <style>${STYLE}</style>
 </head>
 <body>
