@@ -29,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / 'site' / 'share'
 DART = ROOT / 'app' / 'lib' / 'share_code' / 'replay_viewer.g.dart'
-LANDING = ['index.html', 'share.js', 'viewer.js', 'viewer.css', 'favicon.svg']
+LANDING = ['index.html', 'share.js', 'viewer.js', 'viewer.css']
 
 
 def sources():

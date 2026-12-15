@@ -13,7 +13,7 @@ window.DSH_GO_CONFIG = {
     shareImageAlt: "DSH Go 的手机和平板界面：把 DeepSeek Harness 装进口袋"
   },
   author: {
-    avatar: "assets/dsh-go.svg", // 换成 assets/author/avatar.png
+    avatar: "", // 换成 assets/author/avatar.png
     id: "ccch1mneyyy",
     message: "DSH Go 是由 DSH-TUI 作者 ccchimneyyy 精心打造的非官方 DeepSeek Harness 手机客户端。我们希望把「万物皆插件」的体验带到手机上，让灵感不受地点限制。"
   },

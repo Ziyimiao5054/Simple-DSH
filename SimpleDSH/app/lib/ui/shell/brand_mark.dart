@@ -5,7 +5,7 @@ import '../../state/app_info.dart';
 import '../theme/theme.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-/// 应用标记：两份原始 SVG（`assets/brand/logo-outline.svg` 与 `logo-filled.svg`）。
+/// 应用标记：两份原始 SVG（`assets/brand/logo-outline.svg.txt` 与 `logo-filled.svg.txt`）。
 ///
 /// - 浅色页面画镂空那份，深色页面画填充那份，由主题的明暗决定。
 /// - [color]：整体罩一层单色（页脚、浏览器把手这类安静的位置）。
@@ -33,8 +33,8 @@ class BrandMark extends StatelessWidget {
 
   /// The two originals: the outline on light pages, the filled one on dark.
   static String assetFor(Brightness brightness) => brightness == Brightness.dark
-      ? 'assets/brand/logo-filled.svg'
-      : 'assets/brand/logo-outline.svg';
+      ? 'assets/brand/logo-filled.svg.txt'
+      : 'assets/brand/logo-outline.svg.txt';
 
   @override
   Widget build(BuildContext context) {

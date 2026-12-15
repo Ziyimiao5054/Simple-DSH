@@ -11,7 +11,7 @@ const dist = resolve(projectRoot, 'dist');
 /** The handoff template's placeholders (the live config is filled in). */
 function template() {
   const config = structuredClone(original);
-  config.author = { ...config.author, avatar: 'assets/dsh-go.svg', id: 'DSH Go 作者' };
+  config.author = { ...config.author, avatar: '', id: 'DSH Go 作者' };
   config.download = { ...config.download, description: '公测已经开始，下载信息即将公布。', qrImage: '', url: '', altUrl: '' };
   config.repository = { label: 'github / 仓库即将公布', url: '' };
   config.metadata = { ...config.metadata, siteUrl: '', shareImage: '' };
@@ -43,11 +43,13 @@ test('只填下载直链、品牌头像和空贡献者都合法，不要求二�
   assert.deepEqual(report.errors, []);
   assert(!report.warnings.some(item => /qrImage|author.avatar|contributors/.test(item)));
 });
-test('二维码单独存在也可用，但检查器不假装验证扫码内容', async () => {
+test('二维码单独存在也可用，但检查器不假装验证扫码内容', async t => {
+  const root = await fixture(t);
+  await writeFile(resolve(root, 'dist/assets/author/qr.png'), 'fixture');
   const config = filled();
   config.download.url = '';
-  config.download.qrImage = 'assets/dsh-go.svg'; // Test file existence only, never a real download QR.
-  assert.deepEqual((await validateConfig(config, dist)).errors, []);
+  config.download.qrImage = 'assets/author/qr.png'; // Test file existence only, never a real download QR.
+  assert.deepEqual((await validateConfig(config, resolve(root, 'dist'))).errors, []);
 });
 test('第二个下载链接可选，填了就要是有效地址', async () => {
   const config = filled();
@@ -128,7 +130,6 @@ async function fixture(t) {
   await mkdir(resolve(root, 'scripts'));
   for (const name of ['release-tools.mjs', 'check-content.mjs', 'prepare-publish.mjs']) await copyFile(resolve(projectRoot, 'scripts', name), resolve(root, 'scripts', name));
   for (const name of ['config-utils.js', 'index.html']) await copyFile(resolve(dist, name), resolve(root, 'dist', name));
-  await copyFile(resolve(dist, 'assets/dsh-go.svg'), resolve(root, 'dist/assets/dsh-go.svg'));
   return root;
 }
 async function saveConfig(root, config) {

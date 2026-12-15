@@ -242,8 +242,8 @@ class AppIconPreview extends StatelessWidget {
 
   /// The art file for [icon]: the two SVGs handed over for the launcher.
   static String assetOf(AppIcon icon) => switch (icon) {
-    AppIcon.outline => 'assets/brand/logo-outline.svg',
-    AppIcon.filled => 'assets/brand/logo-filled.svg',
+    AppIcon.outline => 'assets/brand/logo-outline.svg.txt',
+    AppIcon.filled => 'assets/brand/logo-filled.svg.txt',
   };
 
   @override

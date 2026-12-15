@@ -376,7 +376,7 @@ describe('pages', () => {
       '/p/@scope/plugin', '/beta', '/beta/update.json', '/download', '/download/get', '/share', '/c.html', '/index.html']) {
       expect(workerFirst(p), p).toBe(true);
     }
-    for (const p of ['/', '/app.js', '/assets/dsh-go.svg', '/share/', '/share/index.html', '/share/share.js', '/robots.txt', '/favicon.svg']) {
+    for (const p of ['/', '/app.js', '/share/', '/share/index.html', '/share/share.js', '/robots.txt']) {
       expect(workerFirst(p), p).toBe(false);
     }
   });
@@ -454,7 +454,6 @@ describe('home page', () => {
   it('serves its files at their own paths with types and a cache header', async () => {
     const ctx = makeEnv();
     for (const [path, type] of [
-      ['/assets/dsh-go.svg', 'image/svg+xml'],
       ['/app.js', 'text/javascript'],
       ['/site-config.js', 'text/javascript'],
       ['/styles.css', 'text/css'],
@@ -486,7 +485,7 @@ describe('home page', () => {
     expect(page).toContain('href="https://tui.chimneys.ai/"');
     expect(page).toContain('href="https://github.com/ccch1mneyyy/dsh-TUI"');
     const images = [...site('site-config.js').matchAll(/(?:avatar|qrImage):\s*"([^"]+)"/g)].map((m) => m[1]!);
-    expect(images).toEqual(['assets/dsh-go.svg']);
+    expect(images).toEqual([]);
     const ctx = makeEnv();
     for (const ref of new Set([...refs, ...images])) {
       expect((await serve(get('/' + ref), ctx.env)).status, ref).toBe(200);
@@ -498,7 +497,7 @@ describe('home page', () => {
     const lines = (await (await serve(get('/robots.txt'), ctx.env)).text()).trim().split('\n');
     expect(lines.slice(0, 2)).toEqual(['User-agent: *', 'Allow: /$']);
     expect(lines).toContain('Allow: /app.js$');
-    expect(lines).toContain('Allow: /assets/dsh-go.svg$');
+    expect(lines).toContain('Allow: /styles.css$');
     expect(lines.at(-1)).toBe('Disallow: /');
     expect(lines.filter((l) => /^Allow: \/(?:share|c|beta|download|api|home)\b/.test(l))).toEqual([]);
   });
@@ -510,7 +509,7 @@ describe('home page', () => {
     expect(viewer.headers.get('X-Robots-Tag')).toBe('noindex');
     expect(viewer.headers.get('Content-Security-Policy')).toMatch(/script-src 'sha256-/);
     expect((await serve(get('/share/'), ctx.env)).status).toBe(200);
-    expect((await serve(get('/favicon.svg'), ctx.env)).status).toBe(200);
+    expect((await serve(get('/styles.css'), ctx.env)).status).toBe(200);
     expect((await serve(get('/update.json'), ctx.env)).status).toBe(404);
     expect((await serve(new Request(`${ORIGIN}/`, { method: 'POST' }), ctx.env)).status).toBe(405);
   });

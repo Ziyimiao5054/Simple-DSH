@@ -39,8 +39,8 @@
   const downloadLink = document.querySelector('#download-link');
   const altLink = document.querySelector('#download-alt-link');
   avatar.addEventListener('error', () => {
-    console.warn('[DSH Go 配置] author.avatar 加载失败。请检查文件名大小写、图片是否随 dist 上传，运行 npm run check:content 检查本地文件。已尝试回退品牌图标。');
-    if (avatar.getAttribute('src') !== 'assets/dsh-go.svg') avatar.src = 'assets/dsh-go.svg';
+    console.warn('[DSH Go 配置] author.avatar 加载失败。请检查文件名大小写、图片是否随 dist 上传，运行 npm run check:content 检查本地文件。');
+    avatar.hidden = true;
   });
   qr.addEventListener('error', () => {
     console.warn('[DSH Go 配置] download.qrImage 加载失败。请检查图片路径和文件是否已上传；二维码不会自动生成。');
@@ -51,7 +51,9 @@
   document.querySelectorAll('[data-dialog]').forEach(button => {
     button.addEventListener('click', () => {
       const about = button.dataset.dialog === 'about';
-      avatar.src = about ? authorImage || 'assets/dsh-go.svg' : 'assets/dsh-go.svg';
+      const avatarSrc = about ? authorImage : '';
+      avatar.hidden = !avatarSrc;
+      if (avatarSrc) avatar.src = avatarSrc;
       avatar.alt = about ? text(author.id, 'DSH Go 作者') + '的头像' : '';
       dialog.querySelector('.dialog-eyebrow').textContent = about ? 'DSH Go · DEVELOPER' : 'DSH Go · DOWNLOAD';
       document.querySelector('#dialog-title').textContent = about ? text(author.id, 'DSH Go 作者') : text(download.title, '获取 DSH Go');

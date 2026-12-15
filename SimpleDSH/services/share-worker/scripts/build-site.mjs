@@ -29,7 +29,7 @@ const source = resolve(process.env.SITE_BUILD ?? join(repo, 'site/build/share'))
 const home = join(repo, 'site/home/dist');
 const out = join(worker, 'public');
 
-const LANDING = ['index.html', 'share.js', 'viewer.js', 'viewer.css', 'favicon.svg'];
+const LANDING = ['index.html', 'share.js', 'viewer.js', 'viewer.css'];
 
 function fail(message) {
   console.error(`build-site: ${message}`);
@@ -86,7 +86,6 @@ const served = {
   ...Object.fromEntries(homeFiles.map((p) => [p, indexable(p.endsWith('.html') ? page(metaCsp(join(home, p))) : FILE)])),
   '/share/': page(metaCsp(join(source, 'index.html'))),
   ...Object.fromEntries(LANDING.map((name) => [`/share/${name}`, name === 'index.html' ? page(metaCsp(join(source, name))) : FILE])),
-  '/favicon.svg': FILE,
   '/robots.txt': FILE,
 };
 // Cloudflare's limits for _headers.
@@ -96,7 +95,6 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'share'), { recursive: true });
 cpSync(join(source, 'c.html'), join(out, 'c.html'));
 for (const name of LANDING) cpSync(join(source, name), join(out, 'share', name));
-cpSync(join(source, 'favicon.svg'), join(out, 'favicon.svg'));
 // Search engines may index the home page and its files; nothing else.
 writeFileSync(
   join(out, 'robots.txt'),
