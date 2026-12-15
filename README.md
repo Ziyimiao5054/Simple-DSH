@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.png" width="96" alt="SimpleDSH 图标">
+</p>
+
 <h1 align="center">SimpleDSH</h1>
 
 <p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
