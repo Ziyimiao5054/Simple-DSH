@@ -46,7 +46,8 @@ async function fixture(t, pauseBeforeDispatch = false) {
     finally { await fsp.rm(root, { recursive: true, force: true }); }
   });
   await fsp.mkdir(join(root, 'assets'));
-  const small = await fsp.readFile(new URL('./fixtures/native-static/assets/img/dot.png', import.meta.url));
+  // A 1x1 PNG, kept here: the repository holds no image files.
+  const small = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4//8/AAX+Av6nNYGEAAAAAElFTkSuQmCC", "base64");
   await fsp.writeFile(join(root, 'assets', 'small.png'), small);
   const large = await fsp.open(join(root, 'assets', 'large.png'), 'wx');
   try { await large.write(small); await large.truncate(16 * 1024 * 1024); }

@@ -21,10 +21,6 @@
 
 以上命令都只用 Node，不联网，不需要 `npm install`。`npm run dev` 在 http://127.0.0.1:4173/ 本地预览（没有 Star 数）。
 
-下载二维码 `dist/assets/author/download-qr-chimneys.png` 的内容和 `download.url` 相同，纠错级别 M、每格 10 像素、留白 4 格（`qrencode -t PNG -l M -s 10 -m 4` 或同等工具）。改了 `download.url` 就要重新生成并扫码核对。
-
-分享封面 `dist/assets/author/share.png` 是 `docs/assets/social-preview.png` 的副本。
-
 ## 还要作者确认
 
 当前填的是暂定内容：作者 ID `ccch1mneyyy`、头像用品牌图标、分享封面用仓库的社交预览图。确认或替换后按上面的步骤重新检查。

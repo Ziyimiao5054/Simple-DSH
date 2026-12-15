@@ -8,6 +8,7 @@
 // DSH_GO_BRIDGE_LIB points at the bridge's lib/native directory when the repo is not around.
 import http from "node:http";
 import { randomBytes } from "node:crypto";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 const WS = await import(process.env.DSH_GO_BRIDGE_LIB
@@ -21,6 +22,12 @@ if (!baseArg || !token) {
 const EMPTY = flags.includes("--empty");
 const SHIPPED = flags.includes("--shipped");
 const base = new URL(baseArg);
+
+// The static fixture's one picture is written here, not kept in the repository:
+// the asset route needs a real image file to serve.
+mkdirSync(new URL("./fixtures/native-static/assets/img/", import.meta.url), { recursive: true });
+writeFileSync(new URL("./fixtures/native-static/assets/img/dot.png", import.meta.url),
+  Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4//8/AAX+Av6nNYGEAAAAAElFTkSuQmCC", "base64"));
 const USAGE = "dsh-go-fixture-usage";
 const QUICK = "dsh-go-fixture-quick";
 const STATIC = "@dsh-go-fixture/static";

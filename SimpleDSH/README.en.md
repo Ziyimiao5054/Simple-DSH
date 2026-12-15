@@ -3,13 +3,6 @@
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-en-dark.webp">
-    <img src="docs/assets/hero-en-light.webp" alt="DSH Go: DeepSeek Harness, in your pocket" width="100%">
-  </picture>
-</p>
-
-<p align="center">
   A mobile client for DeepSeek Harness. Android is released; iOS is in development and device testing, and currently needs a Mac build signed with your own team (<a href="app/ios/README.md">iOS project</a> · <a href="docs/architecture.md">architecture</a>).
 </p>
 
@@ -61,25 +54,11 @@
 
 <p align="center">Send a message while DSH is replying, and tap "Send now" whenever you like. Finished steps fold into one line.</p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/f-steer-en-dark.webp">
-    <img src="docs/assets/f-steer-en-light.webp" width="100%" alt="A queued message during a reply; the folded process after it">
-  </picture>
-</p>
-
 <br>
 
 <h3 align="center">Native, with the web interface one tap away</h3>
 
 <p align="center">Switch between the native app and the official web interface on the same chat. It reopens in whichever you used last.</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/f-web-en-dark.webp">
-    <img src="docs/assets/f-web-en-light.webp" width="100%" alt="The same chat in the native and the web interface">
-  </picture>
-</p>
 
 <br>
 
@@ -87,25 +66,11 @@
 
 <p align="center">Turn a reply into a share card. Share a whole chat as a link that replays in any browser, end-to-end encrypted.</p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/f-share-en-dark.webp">
-    <img src="docs/assets/f-share-en-light.webp" width="100%" alt="A share card, a chat replay and the list of shared links">
-  </picture>
-</p>
-
 <br>
 
 <h3 align="center">Landscape and tablets</h3>
 
 <p align="center">New layouts for landscape phones and tablets: the sidebar stays, content stays centered, the keyboard never crowds.</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/f-adaptive-en-dark.webp">
-    <img src="docs/assets/f-adaptive-en-light.webp" width="100%" alt="A tablet and a phone on its side">
-  </picture>
-</p>
 
 <br>
 
@@ -113,38 +78,17 @@
 
 <p align="center">Six accent colors, your wallpaper's, or your own. Four home screen icons and three icon styles.</p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/f-theme-en-dark.webp">
-    <img src="docs/assets/f-theme-en-light.webp" width="100%" alt="Theme settings and two accent colors">
-  </picture>
-</p>
-
 <br>
 
 <h3 align="center">English and 中文</h3>
 
 <p align="center">The whole app speaks both. It follows your system, or pick one in Settings.</p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/f-lang-dark.webp">
-    <img src="docs/assets/f-lang-light.webp" width="100%" alt="The same chat in Chinese and in English">
-  </picture>
-</p>
-
 <br>
 
 <h3 align="center">Phone control</h3>
 
 <p align="center">DSH reads the screen and taps for you. Sensitive actions stay with you by default; understand the risks before relaxing app rules or lifting limits.</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/f-phone-en-dark.webp">
-    <img src="docs/assets/f-phone-en-light.webp" width="100%" alt="Phone control and its confirmation modes">
-  </picture>
-</p>
 
 <br>
 
@@ -279,7 +223,6 @@ DSH_BETA_TOKEN_FILE= bash tooling/build-apk.sh --dry-run -f all
 | `examples/plugins/` | Example plugins |
 | `market/` | Plugin market catalog and static compatibility scanner |
 | `docs/guide/`, `docs/plugins/`, `docs/pets/`, `docs/live2d/` | User guides, plugin development, pet packs and Live2D companion authoring (architecture map: [docs/architecture.md](docs/architecture.md)) |
-| `docs/assets/` | Showcase images, pet animations and community QR codes used on this page |
 | `tooling/` | Toolchain, Android/iOS/HarmonyOS build, gate, and diagnostic scripts |
 | `services/`, `site/`, `infra/` | Companion sharing/workshop Worker service, website and deployment materials |
 
@@ -299,8 +242,7 @@ Report security issues through [SECURITY.en.md](SECURITY.en.md). Keep vulnerabil
 <!-- Telegram: link to come, add a line here -->
 
 <p align="center">
-  <a href="https://qm.qq.com/q/OEy2RqZnqY"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/qr-qq-en-dark.webp"><img src="docs/assets/qr-qq-en-light.webp" width="300" alt="QQ group DSH-Go!!, number 1132118290"></picture></a>&emsp;&emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/qr-wechat-en-dark.webp"><img src="docs/assets/qr-wechat-en-light.webp" width="300" alt="WeChat group DSHGo 2群"></picture>
-</p>
+  <a href="https://qm.qq.com/q/OEy2RqZnqY"></a>&emsp;&emsp;</p>
 
 <p align="center">
   <sub>QQ group <code>1132118290</code>. On a computer, <a href="https://qm.qq.com/q/OEy2RqZnqY">join with one click</a>. The WeChat code changes every week; if it has expired, join the QQ group.</sub>

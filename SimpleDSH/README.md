@@ -3,13 +3,6 @@
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-zh-dark.webp">
-    <img src="docs/assets/hero-zh-light.webp" alt="DSH Go：把 DeepSeek Harness 装进口袋" width="100%">
-  </picture>
-</p>
-
-<p align="center">
   DeepSeek Harness 的手机应用：Android 版已发布；iOS 版仍在开发和真机测试，需在 Mac 上自行签名编译（<a href="app/ios/README.md">iOS 工程</a> · <a href="docs/architecture.md">架构</a>）。
 </p>
 
@@ -61,25 +54,11 @@
 
 <p align="center">回复中途也能插话，排队的消息随时「立即发送」。做完的过程折叠成一行。</p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/f-steer-zh-dark.webp">
-    <img src="docs/assets/f-steer-zh-light.webp" width="100%" alt="生成中排队一条消息；完成后过程折叠">
-  </picture>
-</p>
-
 <br>
 
 <h3 align="center">原生界面，也有网页版</h3>
 
 <p align="center">和官方网页版一键切换，停在同一段对话，下次打开还是你上次用的那个。</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/f-web-zh-dark.webp">
-    <img src="docs/assets/f-web-zh-light.webp" width="100%" alt="同一段对话的原生界面与网页版">
-  </picture>
-</p>
 
 <br>
 
@@ -87,25 +66,11 @@
 
 <p align="center">回复一键做成分享卡。整段对话生成链接，对方在浏览器里回放，链接端到端加密。</p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/f-share-zh-dark.webp">
-    <img src="docs/assets/f-share-zh-light.webp" width="100%" alt="分享卡、对话回放、我的分享链接">
-  </picture>
-</p>
-
 <br>
 
 <h3 align="center">横屏与平板</h3>
 
 <p align="center">横屏手机和平板重新排版：侧栏常驻，内容居中，弹出键盘也不挤。</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/f-adaptive-zh-dark.webp">
-    <img src="docs/assets/f-adaptive-zh-light.webp" width="100%" alt="平板与横屏手机">
-  </picture>
-</p>
 
 <br>
 
@@ -113,38 +78,17 @@
 
 <p align="center">六套主题色，也能跟随壁纸或自选颜色。四款桌面图标，三种功能图标风格。</p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/f-theme-zh-dark.webp">
-    <img src="docs/assets/f-theme-zh-light.webp" width="100%" alt="主题设置与两种主题色">
-  </picture>
-</p>
-
 <br>
 
 <h3 align="center">中文，也说 English</h3>
 
 <p align="center">全部界面支持英文，在设置里切换，默认跟随系统。</p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/f-lang-dark.webp">
-    <img src="docs/assets/f-lang-light.webp" width="100%" alt="同一段对话的中文与英文界面">
-  </picture>
-</p>
-
 <br>
 
 <h3 align="center">手机操控</h3>
 
 <p align="center">看屏幕、帮你点，三档确认随你选。敏感操作默认交还给你；放宽应用规则或解除限制前，请先了解风险。</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/f-phone-zh-dark.webp">
-    <img src="docs/assets/f-phone-zh-light.webp" width="100%" alt="手机操控与确认方式">
-  </picture>
-</p>
 
 <br>
 
@@ -279,7 +223,6 @@ DSH_BETA_TOKEN_FILE= bash tooling/build-apk.sh --dry-run -f all
 | `examples/plugins/` | 插件示例 |
 | `market/` | 插件市场目录与静态扫描工具 |
 | `docs/guide/`、`docs/plugins/`、`docs/pets/`、`docs/live2d/` | 用户指南、插件开发、宠物包与 Live2D 伙伴制作（架构地图见 [docs/architecture.md](docs/architecture.md)） |
-| `docs/assets/` | 本页用到的展示图、桌宠动图和社群二维码 |
 | `tooling/` | 工具链、Android/iOS/HarmonyOS 构建、门禁与诊断脚本 |
 | `services/`、`site/`、`infra/` | 配套分享与工坊 Worker 服务、官网和部署材料 |
 
@@ -298,8 +241,7 @@ DSH_BETA_TOKEN_FILE= bash tooling/build-apk.sh --dry-run -f all
 - **微信群**：扫下方二维码，过期请加 QQ 群
 
 <p align="center">
-  <a href="https://qm.qq.com/q/OEy2RqZnqY"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/qr-qq-zh-dark.webp"><img src="docs/assets/qr-qq-zh-light.webp" width="300" alt="QQ 群 DSH-Go！！，群号 1132118290"></picture></a>&emsp;&emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/qr-wechat-zh-dark.webp"><img src="docs/assets/qr-wechat-zh-light.webp" width="300" alt="微信群 DSHGo 2群"></picture>
-</p>
+  <a href="https://qm.qq.com/q/OEy2RqZnqY"></a>&emsp;&emsp;</p>
 
 <p align="center">
   <sub>QQ 群号 <code>1132118290</code>，电脑上可<a href="https://qm.qq.com/q/OEy2RqZnqY">直接点此加群</a>。微信群二维码每周更新，过期请加 QQ 群。</sub>

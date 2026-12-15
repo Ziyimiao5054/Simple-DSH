@@ -14,15 +14,6 @@ Linux environment, one APK to install.
   also wants accessibility, and the privileged display wants Shizuku
 - A model API key to start, DeepSeek or any compatible provider
 
-<table>
-<tr>
-<td align="center"><img src="docs/screenshots/1-home.jpg" width="230" alt="Home"><br/><sub>Home</sub></td>
-<td align="center"><img src="docs/screenshots/2-model.jpg" width="230" alt="Model menu"><br/><sub>Model &amp; effort</sub></td>
-<td align="center"><img src="docs/screenshots/3-drawer.jpg" width="230" alt="Session drawer"><br/><sub>Session drawer</sub></td>
-<td align="center"><img src="docs/screenshots/4-settings.jpg" width="230" alt="Settings"><br/><sub>Settings</sub></td>
-</tr>
-</table>
-
 ## What changed from dsh-go
 
 A standalone rewrite of [dsh-go](https://github.com/ccch1mneyyy/dsh-Go): companion,

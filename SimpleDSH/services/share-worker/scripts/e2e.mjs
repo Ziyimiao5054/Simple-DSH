@@ -186,9 +186,9 @@ export async function run(base, { adminKey = null, log = console.log } = {}) {
   assert.match(homeCsp, /frame-ancestors 'none'/);
   assert.doesNotMatch(homeCsp, /unsafe-eval/);
   assert.match(await home.text(), /<title>DSH Go/);
-  const shot = await fetch(`${base}/assets/features/01-local-engine.webp`);
+  const shot = await fetch(`${base}/assets/dsh-go.svg`);
   assert.equal(shot.status, 200);
-  assert.equal(shot.headers.get('content-type'), 'image/webp');
+  assert.equal(shot.headers.get('content-type'), 'image/svg+xml');
   assert.equal(shot.headers.get('cache-control'), 'public, max-age=3600');
   await shot.arrayBuffer();
   assert.match((await fetch(`${base}/app.js`)).headers.get('content-type') ?? '', /javascript/);

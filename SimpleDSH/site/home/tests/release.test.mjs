@@ -32,10 +32,11 @@ test('交付模板阻止正式发布，并明确指出未填字段', async () =>
   const report = await validateConfig(template(), dist);
   for (const field of ['author.id', 'repository.url', 'repository.label', 'download']) assert(report.errors.some(item => item.startsWith(field)));
 });
-test('当前配置可以正式发布，二维码文件存在', async () => {
+test('当前配置可以正式发布，二维码图片已删，下载直链仍在', async () => {
   const report = await validateConfig(original, dist);
   assert.deepEqual(report.errors, []);
-  assert.equal(original.download.qrImage, 'assets/author/download-qr-chimneys.png');
+  assert.equal(original.download.qrImage, '');
+  assert.match(original.download.url, /^https:\/\//);
 });
 test('只填下载直链、品牌头像和空贡献者都合法，不要求二维码', async () => {
   const report = await validateConfig(filled(), dist);
