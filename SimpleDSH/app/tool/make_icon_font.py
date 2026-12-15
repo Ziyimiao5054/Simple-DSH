@@ -10,8 +10,8 @@ Needs fonttools and skia-pathops (`pip install fonttools skia-pathops`, a venv i
 The glyph list comes from lib/ui/theme/app_icons.dart: every `DshGlyphs.<name>` it
 mentions goes into the font, nothing else. Names map to sources by convention:
 
-    fooBar         Phosphor Regular  tool/icons/phosphor/regular/foo-bar.svg
-    fooBarFill     Phosphor Fill     tool/icons/phosphor/fill/foo-bar-fill.svg
+    fooBar         Phosphor Regular  tool/icons/phosphor/regular/foo-bar.svg.txt
+    fooBarFill     Phosphor Fill     tool/icons/phosphor/fill/foo-bar-fill.svg.txt
     a CUSTOM name  drawn below on Phosphor's grid from Phosphor parts
 
 Phosphor sources (@phosphor-icons/core, MIT) are vendored per glyph. A name that is not
@@ -325,7 +325,8 @@ def source_of(name):
 
 
 def vendored(stem, weight):
-    return os.path.join(VENDOR, weight, stem + '.svg')
+    # 母版带 .svg.txt 后缀（仓库里不放 .svg，QQ 扫描会卡）；内容仍是 SVG。
+    return os.path.join(VENDOR, weight, stem + '.svg.txt')
 
 
 def vendor(names, package):

@@ -203,7 +203,7 @@ Libraries.dev metal-fx, translated to Flutter GLSL.
 | 许可 | MIT |
 | 用途 | 界面图标字体的字形；少数图标按它的网格与轮廓补画 |
 
-- `app/tool/icons/phosphor/`：LICENSE（逐字形的 SVG 源文件已从仓库删除；需要重新生成字体时从 `@phosphor-icons/core` 解包，`make_icon_font.py --phosphor <路径>` 会按 `app_icons.dart` 取用）
+- `app/tool/icons/phosphor/`：逐字形的 SVG 源文件（`*.svg.txt`，内容仍是 SVG）与 LICENSE；仓库不放 `.svg` 后缀的文件
 - `app/assets/fonts/DshIcons.ttf`、`app/lib/ui/theme/dsh_glyphs.dart`：由 `app/tool/make_icon_font.py` 生成
 - `app/android/.../phone/a11y/ControlOverlay.kt`：收起键的路径取自 `arrows-in-simple`
 
