@@ -9,6 +9,15 @@ Linux 上，装一个 APK 就能使用。
 - 权限：通知、前台服务、文件读写；手机操控另外要无障碍，虚拟屏要 Shizuku
 - 开始用之前需要一个模型 API Key，DeepSeek 或别的兼容提供商都行
 
+<table>
+<tr>
+<td align="center"><img src="docs/screenshots/1-home.jpg" width="230" alt="主页"><br/><sub>主页</sub></td>
+<td align="center"><img src="docs/screenshots/2-model.jpg" width="230" alt="模型菜单"><br/><sub>模型与思考深度</sub></td>
+<td align="center"><img src="docs/screenshots/3-drawer.jpg" width="230" alt="会话抽屉"><br/><sub>会话抽屉</sub></td>
+<td align="center"><img src="docs/screenshots/4-settings.jpg" width="230" alt="设置"><br/><sub>设置</sub></td>
+</tr>
+</table>
+
 ## 和 dsh-go 的区别
 
 从 [dsh-go](https://github.com/ccch1mneyyy/dsh-Go) 改出来的独立项目：去掉陪伴、社交和
